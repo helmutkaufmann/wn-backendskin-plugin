@@ -25,7 +25,7 @@
     --mb-hover: color-mix(in srgb, var(--mb-accent) 8%, var(--mb-bg));
     --mb-selected: color-mix(in srgb, var(--mb-accent) 14%, var(--mb-bg));
     --mb-row-hover: color-mix(in srgb, var(--mb-accent) 11%, var(--mb-bg)); --mb-row-selected: color-mix(in srgb, var(--mb-accent) 16%, var(--mb-bg));
-    --mb-shadow: 0 1px 2px rgba(15,23,42,.06);
+    --mb-shadow: 0 1px 2px rgba(15,23,42,.06); --mb-shadow-md: 0 4px 14px rgba(15,23,42,.10);
     --mb-font: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --mb-head: 'Mulish', var(--mb-font);
 }
@@ -39,6 +39,7 @@ html.dark {
     --mb-button: #57b9d2; --mb-button-hover: #6fc3d8; --mb-button-text: #09232a;
     --mb-success: #a7dc97; --mb-warning: #e2c485; --mb-danger: #e69e7f;
     --mb-hdr-a: #133a4e; --mb-hdr-b: #0c2431; --mb-hdr-dim: #93bccb;
+    --mb-shadow: 0 1px 2px rgba(0,0,0,.35); --mb-shadow-md: 0 6px 20px rgba(0,0,0,.45);
 }
 /* The base skin's dark palette, mapped to the same tokens */
 html.dark, html.dark body {
@@ -58,26 +59,28 @@ h1, h2, h3, h4, .modal-title { font-family: var(--mb-head); letter-spacing: -.01
 
 /* ---------- Buttons ---------- */
 .btn { border-radius: 8px !important; font-weight: 500; text-shadow: none; box-shadow: none; }
-/* Style after Flowbite's buttons (outline style for success/warning/danger), in its smallest size.
+/* Shapes after Flowbite's buttons, colours and hover tints from the kit, in its smallest size.
    Compact: 34px high, a little lower than an input; 30px inside a form's own lists */
 html body:not(#_) .btn:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-xl):not(.btn-link):not(.btn-icon) { padding: 6px 12px; font-size: 13px; line-height: 20px; }
 html body:not(#_) .relation-behavior .control-toolbar .btn:not(.btn-link):not(.btn-icon) { padding: 4px 11px !important; font-size: 12.5px !important; }
 /* the bar above the page and file lists: its buttons fill the bar */
 html body:not(#_) #layout-side-panel .control-toolbar .btn:not(.btn-link):not(.btn-icon) { padding: 10px 18px !important; }
-.btn-primary { background: var(--mb-button) !important; border: 1px solid transparent !important; color: var(--mb-button-text) !important; box-shadow: 0 1px 2px rgba(5,15,20,.05); }
+.btn-primary { background: linear-gradient(180deg, color-mix(in srgb, #fff 10%, var(--mb-button)), var(--mb-button) 60%) border-box !important; border: 1px solid transparent !important; color: var(--mb-button-text) !important; box-shadow: var(--mb-shadow); }
 .btn-primary:hover, .btn-primary:focus { background: var(--mb-button-hover) !important; }
 .btn-default, .btn-secondary { background: var(--mb-default) !important; border: 1px solid var(--mb-default-line) !important; color: var(--mb-default-text) !important; box-shadow: 0 1px 2px rgba(5,15,20,.05); }
 .btn-default:hover, .btn-secondary:hover { background: var(--mb-default-hover) !important; }
-.btn-success, .btn-warning, .btn-danger { background: transparent !important; border: 1px solid color-mix(in srgb, currentColor 45%, transparent) !important; }
+.btn-success, .btn-warning, .btn-danger { background: transparent !important; border: 1px solid color-mix(in srgb, currentColor 40%, transparent) !important; }
+.btn-warning { border-color: color-mix(in srgb, currentColor 45%, transparent) !important; }
 .btn-success { color: var(--mb-success) !important; }
 .btn-warning { color: var(--mb-warning) !important; }
 .btn-danger { color: var(--mb-danger) !important; }
-.btn-success:not([disabled]):hover { background: var(--mb-success) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
-.btn-warning:not([disabled]):hover { background: var(--mb-warning) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
-.btn-danger:not([disabled]):hover { background: var(--mb-danger) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
+.btn-success:not([disabled]):hover { background: color-mix(in srgb, var(--mb-success) 11%, var(--mb-bg)) !important; }
+.btn-warning:not([disabled]):hover { background: color-mix(in srgb, var(--mb-warning) 13%, var(--mb-bg)) !important; }
+.btn-danger:not([disabled]):hover { background: color-mix(in srgb, var(--mb-danger) 11%, var(--mb-bg)) !important; }
 html body:not(#_) .btn:focus-visible { outline: none; position: relative; z-index: 2; box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent) !important; }
 html body:not(#_) :is(.btn-danger, .btn-icon.danger):focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-danger) 28%, transparent) !important; }
 .modal .btn-danger.btn-danger, .sweet-alert .btn-danger.btn-danger { background: #ab4a21 !important; border-color: transparent !important; color: #fff !important; }
+:is(.modal, .sweet-alert) .btn-danger.btn-danger:not([disabled]):hover { background: #96411d !important; }
 .btn-group > .btn:not(:first-child):not(:last-child) { border-radius: 0 !important; }
 .btn-group > .btn:first-child:not(:last-child) { border-radius: 8px 0 0 8px !important; }
 .btn-group > .btn:last-child:not(:first-child) { border-radius: 0 8px 8px 0 !important; }
@@ -303,13 +306,13 @@ html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row 
 .control-treeview ol > li > div, .control-filelist ul li > a { border-color: var(--mb-line) !important; }
 
 /* ---------- Popups, messages, menus ---------- */
-.modal-content { border: 1px solid var(--mb-line); border-radius: 14px; overflow: hidden; background: var(--mb-bg); box-shadow: 0 20px 50px rgba(5,15,20,.3); }
+.modal-content { border: 1px solid var(--mb-line-strong); border-radius: 14px; overflow: hidden; background: var(--mb-bg); box-shadow: var(--mb-shadow-md); }
 .modal-backdrop.in { background: #050f14; opacity: .55; }
 /* confirmation box */
-html body:not(#_) .sweet-alert { border: 1px solid var(--mb-line) !important; border-radius: 14px !important; background: var(--mb-bg) !important; box-shadow: 0 20px 50px rgba(5,15,20,.3) !important; font-family: inherit !important; }
+html body:not(#_) .sweet-alert { border: 1px solid var(--mb-line-strong) !important; border-radius: 14px !important; background: var(--mb-bg) !important; box-shadow: var(--mb-shadow-md) !important; font-family: inherit !important; }
 html body:not(#_) .sweet-alert :is(h2, h4, p) { font-family: inherit !important; font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--mb-text) !important; }
 html body:not(#_) .sweet-overlay { background: rgba(5,15,20,.55) !important; }
-.dropdown-menu, .select2-dropdown { border: 1px solid var(--mb-line) !important; border-radius: 8px !important; box-shadow: 0 10px 30px rgba(5,15,20,.15) !important; }
+.dropdown-menu, .select2-dropdown { border: 1px solid var(--mb-line-strong) !important; border-radius: 8px !important; box-shadow: var(--mb-shadow-md) !important; }
 body > p.flash-message { border-radius: 10px; font-weight: 600; }
 body > p.flash-message.success { background: #417631; }
 body > p.flash-message.error { background: #ab4a21; }
@@ -539,7 +542,7 @@ html body:not(#_) .control-pagination > input.form-control { height: 34px; margi
 html body:not(#_) .control-pagination > input.form-control:focus { position: relative; z-index: 2; }
 
 /* dropdown menus */
-html body:not(#_) :is(.dropdown-menu, .select2-dropdown) { border-radius: 12px !important; background: var(--mb-raised) !important; box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12) !important; }
+html body:not(#_) :is(.dropdown-menu, .select2-dropdown) { border-radius: 12px !important; background: var(--mb-raised) !important; box-shadow: var(--mb-shadow-md) !important; }
 html body:not(#_) .dropdown-menu { padding: 6px !important; }
 html body:not(#_) .dropdown-menu > li > a, html body:not(#_) .dropdown-menu .dropdown-container > ul > li > a { padding: 8px 10px; border: 0 !important; border-radius: 8px !important; background: transparent; color: var(--mb-text); font-size: 13px; font-weight: 500; }
 html body:not(#_) .dropdown-menu > li > a:is(:hover, :focus), html body:not(#_) .dropdown-menu .dropdown-container > ul > li > a:is(:hover, :focus) { background: var(--mb-default-hover) !important; color: var(--mb-text) !important; }
@@ -551,7 +554,7 @@ html body:not(#_) .select2-dropdown .select2-results__option[aria-selected=true]
 
 /* popovers, date picker */
 html body:not(#_) .control-popover > div { border-radius: 12px; }
-html body:not(#_) .pika-single { border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12); }
+html body:not(#_) .pika-single { border-radius: 12px; box-shadow: var(--mb-shadow-md); }
 html body:not(#_) .pika-single .pika-button { height: 32px; padding: 0; border-radius: 8px !important; font-size: 13px; font-weight: 500; text-align: center; }
 html body:not(#_) .pika-single :is(.pika-prev, .pika-next) { border-radius: 8px; }
 html body:not(#_) .pika-single th { font-size: 12px; font-weight: 500; }
@@ -627,7 +630,7 @@ html body:not(#_) .modal-content .modal-header + .modal-body { padding-top: 18px
 html body:not(#_) .select2-container .select2-selection .select2-selection__rendered { color: var(--mb-text) !important; }
 html body:not(#_) .control-status-list .status-label.primary { padding: 2px 7px; border: 1px solid var(--mb-line-strong); border-radius: 6px; background: var(--mb-sunken) !important; color: var(--mb-text) !important; font-family: var(--mb-font); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 /* user menu */
-html body:not(#_) .tw-dropdown-menu { border: 1px solid var(--mb-line-strong); border-radius: 12px; overflow: hidden; background: var(--mb-raised); box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12); }
+html body:not(#_) .tw-dropdown-menu { border: 1px solid var(--mb-line-strong); border-radius: 12px; overflow: hidden; background: var(--mb-raised); box-shadow: var(--mb-shadow-md); }
 html body:not(#_) .tw-dropdown-menu > div { border-color: var(--mb-line); }
 html body:not(#_) .tw-dropdown-menu a.group { margin: 0 6px; padding: 7px 10px; border-radius: 8px; color: var(--mb-text); font-size: 13px; font-weight: 500; }
 html body:not(#_) .tw-dropdown-menu a.group:hover { background: var(--mb-default-hover); }
@@ -676,7 +679,7 @@ html body:not(#_) .field-checkboxlist-inner { border: 1px solid var(--mb-line-st
 html body:not(#_) :is(.field-richeditor, .field-codeeditor, .field-markdowneditor) { border-color: var(--mb-line-strong) !important; border-radius: 8px; }
 
 /* popups sit on the raised colour in dark mode, like menus */
-html.dark body:not(#_) .modal-content { background: var(--mb-raised) !important; }
+html.dark body:not(#_) .modal-content { border-color: var(--mb-line-strong) !important; background: var(--mb-raised) !important; box-shadow: var(--mb-shadow-md) !important; }
 html.dark body:not(#_) .modal-content { --mb-line: var(--mb-line-strong); }
 
 /* ---------- Tables: a framed card with single thin lines ---------- */
@@ -701,7 +704,7 @@ html body:not(#_) .control-list .list-footer { padding: 10px 14px; border-top: 1
 html body:not(#_) :is(h2, h3, h4):has(+ .control-list) { margin-bottom: 12px; }
 
 /* ---------- Time picker ---------- */
-html body:not(#_) .clockpicker-popover { margin-top: 4px; padding: 0; overflow: hidden; border: 1px solid var(--mb-line-strong); border-radius: 12px; background: var(--mb-raised) !important; box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12); }
+html body:not(#_) .clockpicker-popover { margin-top: 4px; padding: 0; overflow: hidden; border: 1px solid var(--mb-line-strong); border-radius: 12px; background: var(--mb-raised) !important; box-shadow: var(--mb-shadow-md); }
 html body:not(#_) .clockpicker-popover .popover-title { padding: 10px 14px; border-bottom: 1px solid var(--mb-line); border-radius: 0; background: transparent !important; color: var(--mb-muted); font-weight: 600; }
 html body:not(#_) .clockpicker-popover .popover-title .text-primary { color: var(--mb-accent-text) !important; }
 html body:not(#_) .clockpicker-popover .popover-content { background: transparent !important; }
@@ -803,3 +806,5 @@ html body:not(#_) .control-list table.table.data > tbody > tr:hover > td:not(.li
 html body:not(#_) .control-list table.table.data > tbody > tr:hover > td:is(.list-cell-index-1, :first-child:not(.list-checkbox)) { color: var(--mb-text) !important; }
 /* small second lines in a cell: the kit's grey, also on hover (the base skin turns them white) */
 html body:not(#_) .control-list table.table.data > tbody > tr > td :is(small, .text-muted, .small, [class*="muted"]) { color: var(--mb-muted) !important; }
+/* text buttons in popups: the kit's link colour */
+html body:not(#_) .modal-content .modal-footer .btn-link:not([class*="danger"]) { color: var(--mb-accent-text) !important; }
