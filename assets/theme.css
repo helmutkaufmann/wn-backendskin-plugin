@@ -277,6 +277,10 @@ html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row 
 /* ---------- Popups, messages, menus ---------- */
 .modal-content { border: 1px solid var(--mb-line); border-radius: 14px; overflow: hidden; background: var(--mb-bg); box-shadow: 0 20px 50px rgba(5,15,20,.3); }
 .modal-backdrop.in { background: #050f14; opacity: .55; }
+/* confirmation box */
+html body:not(#_) .sweet-alert { border: 1px solid var(--mb-line) !important; border-radius: 14px !important; background: var(--mb-bg) !important; box-shadow: 0 20px 50px rgba(5,15,20,.3) !important; font-family: inherit !important; }
+html body:not(#_) .sweet-alert :is(h2, h4, p) { font-family: inherit !important; font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--mb-text) !important; }
+html body:not(#_) .sweet-overlay { background: rgba(5,15,20,.55) !important; }
 .dropdown-menu, .select2-dropdown { border: 1px solid var(--mb-line) !important; border-radius: 8px !important; box-shadow: 0 10px 30px rgba(5,15,20,.15) !important; }
 body > p.flash-message { border-radius: 10px; font-weight: 600; }
 body > p.flash-message.success { background: #417631; }
@@ -432,3 +436,6 @@ html body:not(#_) .btn-icon.danger[class*="icon-trash"] {
 html body:not(#_) .btn-icon.danger[class*="icon-trash"]::before { margin: 0; font-size: 14px !important; line-height: 1; color: inherit !important; opacity: 1; }
 html body:not(#_) .btn-icon.danger[class*="icon-trash"]:hover { background: color-mix(in srgb, var(--mb-danger) 11%, transparent) !important; }
 html body:not(#_) .btn-icon.danger[class*="icon-trash"]:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-danger) 25%, transparent); }
+
+/* phone: space between wrapped rows of form buttons */
+@media (max-width: 768px) { html body:not(#_) .form-buttons > .loading-indicator-container > .btn { margin-bottom: 8px; } }
