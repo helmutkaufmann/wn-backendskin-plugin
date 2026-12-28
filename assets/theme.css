@@ -198,22 +198,28 @@ html body:not(#_) .control-tabs > div ul.nav-tabs > li > a > span.title > span >
 html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li > a > span.title,
 html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li > a > span.title { display: block !important; }
 
-/* Form tabs: quiet text, the open one raised under a short cap */
+/* Form tabs: quiet text, the open one in the accent colour with a short line under it */
 html body:not(#_) .control-tabs.primary-tabs > div > ul.nav-tabs, html body:not(#_) .control-tabs.primary-tabs > div > div > ul.nav-tabs { background: transparent !important; }
 html body:not(#_) .control-tabs.primary-tabs > div > ul.nav-tabs::before, html body:not(#_) .control-tabs.primary-tabs > div > div > ul.nav-tabs::before { border: 0 !important; height: 1px !important; background: var(--mb-line) !important; }
-html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li { margin: 0 4px 0 0 !important; padding: 0 !important; }
-html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li:first-child { margin-left: 18px !important; }
+html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li { margin: 0 2px 0 0 !important; padding: 0 !important; }
+html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li:first-child { margin-left: 8px !important; }
 html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li > a {
-    display: block; position: relative; margin: 0 !important; padding: 9px 15px 10px !important; border: 0 !important; border-radius: 9px 9px 0 0;
+    display: block; position: relative; margin: 0 !important; padding: 10px 15px !important; border: 0 !important;
     background: transparent !important; color: var(--mb-muted) !important; font-size: 13.5px; font-weight: 500;
 }
 html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li > a::before { display: none !important; }
 html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li > a:hover { color: var(--mb-text) !important; }
-html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li.active > a { background: var(--mb-raised) !important; color: var(--mb-text) !important; font-weight: 700; box-shadow: 0 0 0 1px var(--mb-line); clip-path: inset(-1px -1px 0 -1px); }
+html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li.active > a { color: var(--mb-accent-text) !important; }
 html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li.active > a [class*="icon-"] { color: var(--mb-accent-text); }
 
-/* The cap itself */
-html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li.active > a::after,
+/* The short line under the open form tab */
+html body:not(#_) .control-tabs.primary-tabs > div ul.nav-tabs > li.active > a::after {
+    content: "" !important; display: block !important; position: absolute; top: auto; bottom: 0; left: 12px; right: 12px; width: auto; height: 3px;
+    border: 0; border-radius: 999px; background: var(--mb-accent);
+}
+
+/* The cap on open pages and on tabs in the editor header */
+html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li.active > a::after,
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs > li.active > a::after {
     content: "" !important; display: block !important; position: absolute; top: 0; left: 12px; right: 12px; bottom: auto; width: auto; height: 3px;
     border: 0; border-radius: 999px; background: var(--mb-cap);
@@ -228,7 +234,7 @@ html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li > a {
     display: block; position: relative; margin: 0 !important; padding: 10px 15px !important; border: 0 !important; background: transparent !important; color: var(--mb-muted) !important; font-size: 13.5px;
 }
 html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li > a:hover { color: var(--mb-text) !important; }
-html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li.active > a { color: var(--mb-accent-text) !important; font-weight: 700; }
+html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li.active > a { color: var(--mb-accent-text) !important; }
 html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li.active > a::after {
     content: "" !important; display: block !important; position: absolute; top: auto; bottom: 0; left: 12px; right: 12px; width: auto; height: 3px; border: 0; border-radius: 999px; background: var(--mb-accent);
 }
@@ -280,9 +286,11 @@ html body:not(#_) .fancy-layout .form-tabless-fields .form-buttons .btn[class*="
 /* Tabs in the header: chips on indigo, the open one pours into the page below */
 html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs { background: var(--mb-hdr-b) !important; }
 html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs::before { display: none !important; }
-html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li > a { background: rgba(255,255,255,.07) !important; color: var(--mb-hdr-dim) !important; }
+html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li { margin-right: 4px !important; }
+html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li:first-child { margin-left: 18px !important; }
+html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li > a { padding: 9px 15px 10px !important; border-radius: 9px 9px 0 0; background: rgba(255,255,255,.07) !important; color: var(--mb-hdr-dim) !important; }
 html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li > a:hover { background: rgba(255,255,255,.13) !important; color: #fff !important; }
-html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li.active > a { background: var(--mb-bg) !important; color: var(--mb-text) !important; box-shadow: none; clip-path: none; }
+html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li.active > a { background: var(--mb-bg) !important; color: var(--mb-text) !important; }
 html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li.active::before,
 html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li.active::after {
     content: "" !important; display: block !important; position: absolute; bottom: 0; top: auto; width: 8px; height: 8px; border: 0; z-index: 13; pointer-events: none;
@@ -561,7 +569,7 @@ html body:not(#_) .pika-single th { font-size: 12px; font-weight: 500; }
 
 /* popups: ruled header and footer */
 html body:not(#_) .modal-content .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--mb-line) !important; background: transparent !important; }
-html body:not(#_) .modal-content .modal-title { font-family: var(--mb-head); font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--mb-text); }
+html body:not(#_) .modal-content .modal-title { font-family: var(--mb-head); font-size: 18px; font-weight: 800; letter-spacing: 0; color: var(--mb-text); }
 html body:not(#_) .modal-content .modal-footer { padding: 14px 20px; border-top: 1px solid var(--mb-line) !important; background: var(--mb-surface) !important; }
 html body:not(#_) .modal-content .modal-header > .close { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: -3px -6px 0 0; border-radius: 8px; color: var(--mb-muted) !important; opacity: 1; text-shadow: none; }
 html body:not(#_) .modal-content .modal-header > .close:hover { background: var(--mb-sunken); color: var(--mb-text) !important; }
@@ -615,14 +623,16 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 700; }
 h4 { font-size: 15px; line-height: 1.45; font-weight: 700; }
 h5 { font-size: 14px; line-height: 1.45; font-weight: 600; }
 h6 { font-size: 13px; line-height: 1.45; font-weight: 600; }
-html body:not(#_) .section-field h4 { font-size: 16px; line-height: 1.45; font-weight: 700; }
-html body:not(#_) :is(.form-group > label, .form-group legend, .switch-field .field-switch > label) { font-size: 13px; font-weight: 500; }
+html body:not(#_) .section-field h4 { margin: 0 0 3px; font-size: 14px; line-height: 1.3; font-weight: 800; }
+html body:not(#_) :is(.form-group > label, .form-group legend, .switch-field .field-switch > label) { font-size: 12px; font-weight: 650; }
 html body:not(#_) .form-group .help-block { line-height: 1.5; }
 html body:not(#_) :is(.form-group .help-block, .callout, .modal-body > p) a:not(.btn) { color: var(--mb-accent-text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
 html body:not(#_) :is(.form-group .help-block, .callout, .modal-body > p) a:not(.btn):hover { text-decoration: none; }
-html body:not(#_) .control-tabs:is(.primary-tabs, .secondary-tabs) > div ul.nav-tabs > li.active > a { font-weight: 600; }
-html body:not(#_) .control-breadcrumb li, html body:not(#_) .control-breadcrumb li:last-child { font-weight: 500; }
-html body:not(#_) .control-list table.table.data thead th, html body:not(#_) .control-list table.table.data thead th a { font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+html body:not(#_) .control-tabs:is(.primary-tabs, .secondary-tabs) > div ul.nav-tabs > li.active > a { font-weight: 500; }
+html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs > li.active > a { font-weight: 600; }
+html body:not(#_) .control-breadcrumb li { font-weight: 400; }
+html body:not(#_) .control-breadcrumb li:last-child { font-weight: 650; }
+html body:not(#_) .control-list table.table.data thead th, html body:not(#_) .control-list table.table.data thead th a { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 html body:not(#_) kbd { padding: 2px 6px; border: 1px solid var(--mb-line-strong); border-radius: 6px; background: var(--mb-sunken); color: var(--mb-text); font-size: 12px; font-weight: 600; box-shadow: none; }
 html body:not(#_) .help-block code, html body:not(#_) .callout code { padding: 1px 5px; border-radius: 5px; background: var(--mb-sunken); color: var(--mb-accent-text); font-size: .92em; }
 html body:not(#_) blockquote:not(.fr-element *) { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--mb-line-strong); font-size: 15px; font-weight: 500; line-height: 1.5; }
@@ -699,7 +709,7 @@ html body:not(#_) .control-list table.table.data > tfoot > tr:last-child > td { 
 html body:not(#_) .control-list table.table.data > thead > tr > th:first-child:not(.list-checkbox) { padding-left: 7px; }
 html body:not(#_) .control-list table.table.data > thead > tr > th.list-checkbox { padding: 12px 3px 12px 17px; }
 /* the name of the record stands out */
-html body:not(#_) .control-list table.table.data > tbody > tr > td:is(.list-cell-index-1, :first-child:not(.list-checkbox):not([colspan])) { color: var(--mb-text); font-weight: 500; }
+html body:not(#_) .control-list table.table.data > tbody > tr > td:is(.list-cell-index-1, :first-child:not(.list-checkbox):not([colspan])) { color: var(--mb-text); font-weight: 650; }
 html body:not(#_) .control-list .list-footer { padding: 10px 14px; border-top: 1px solid var(--mb-line); background: var(--mb-surface); }
 html body:not(#_) :is(h2, h3, h4):has(+ .control-list) { margin-bottom: 12px; }
 
@@ -736,7 +746,7 @@ html body:not(#_) .control-tabs.content-tabs ul.nav-tabs::before { display: none
 html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li { margin: 0 2px 0 0; border: 0 !important; background: transparent !important; }
 html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li > a { position: relative; padding: 11px 12px !important; border: 0 !important; background: transparent !important; color: var(--mb-muted) !important; font-size: 13.5px; font-weight: 500; line-height: 20px; text-transform: none; }
 html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li > a:hover { color: var(--mb-text) !important; }
-html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a { color: var(--mb-accent-text) !important; font-weight: 600; }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a { color: var(--mb-accent-text) !important; }
 html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a::after { content: "" !important; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 999px; background: var(--mb-accent); }
 html body:not(#_) .control-tabs.tabs-flush > .tab-content > .tab-pane > .list-widget { padding: 0 18px; }
 @media (max-width: 991px) { html body:not(#_) .field-datepicker .row > [class*="col-md"] + [class*="col-md"] { margin-top: 8px; } }
@@ -808,3 +818,86 @@ html body:not(#_) .control-list table.table.data > tbody > tr:hover > td:is(.lis
 html body:not(#_) .control-list table.table.data > tbody > tr > td :is(small, .text-muted, .small, [class*="muted"]) { color: var(--mb-muted) !important; }
 /* text buttons in popups: the kit's link colour */
 html body:not(#_) .modal-content .modal-footer .btn-link:not([class*="danger"]) { color: var(--mb-accent-text) !important; }
+
+/* underlined tabs look the same everywhere: full-strength grey text, icons centred on it */
+html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li > a { opacity: 1 !important; }
+html body:not(#_) .control-tabs:is(.primary-tabs, .secondary-tabs) > div ul.nav-tabs > li > a > span.title > span > [class*="icon-"] { display: inline-flex; align-items: center; height: 20px; }
+html body:not(#_) .control-tabs:is(.primary-tabs, .secondary-tabs) > div ul.nav-tabs > li > a > span.title > span > [class*="icon-"]::before { margin: 0; font-size: 13px; line-height: 1; vertical-align: 0; }
+
+/* ---------- Nested forms: a titled inset panel with a coloured left edge ----------
+   With tabs inside, the field's label becomes the title bar; without, it is a light panel. Forms with "usePanelStyles: false" stay plain. */
+html body:not(#_) .nested-form.panel-styles {
+    margin-top: 4px; padding: 0 17px !important; border: 1px solid var(--mb-line); border-left: 3px solid var(--mb-accent); border-radius: 10px;
+    background: var(--mb-sunken) !important; box-shadow: none;
+}
+html body:not(#_) .form-group > label:has(+ .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs, + .field-multilingual > .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs) {
+    display: block; width: auto; max-width: none; margin: 4px 0 0; padding: 9px 14px 9px 17px; border: 1px solid var(--mb-line); border-left: 3px solid var(--mb-accent); border-radius: 10px 10px 0 0;
+    background: color-mix(in srgb, var(--mb-accent) 9%, var(--mb-surface)); color: var(--mb-accent-text); font-size: 10.5px; font-weight: 800; line-height: 18px; letter-spacing: .06em; text-transform: uppercase;
+}
+html body:not(#_) .form-group > label + .nested-form.panel-styles:has(> .form-widget > .layout-row > .control-tabs), html body:not(#_) .form-group > label + .field-multilingual > .nested-form.panel-styles:has(> .form-widget > .layout-row > .control-tabs) { margin-top: 0; border-top: 0; border-radius: 0 0 10px 10px; }
+html body:not(#_) .nested-form.panel-styles > .form-widget > .layout-row > .form-tabless-fields:has(> .form-group) { padding-top: 14px !important; }
+html body:not(#_) .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs { background: transparent !important; }
+html body:not(#_) .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs > div:first-child { margin: 0 -17px; }
+html body:not(#_) .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs > .tab-content { background: transparent !important; }
+html body:not(#_) .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs > .tab-content > .tab-pane { padding-top: 14px; }
+/* a panel inside a panel: indigo edge, slightly deeper */
+html body:not(#_) .nested-form.panel-styles .nested-form.panel-styles { border-left-color: var(--mb-button); background: color-mix(in srgb, var(--mb-muted) 8%, var(--mb-bg)) !important; }
+html body:not(#_) .nested-form.panel-styles .form-group > label:has(+ .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs, + .field-multilingual > .nested-form.panel-styles > .form-widget > .layout-row > .control-tabs) { border-left-color: var(--mb-button); background: color-mix(in srgb, var(--mb-button) 12%, var(--mb-surface)); color: var(--mb-text); }
+/* a nested form without tabs */
+html body:not(#_) .nested-form.panel-styles:not(:has(> .form-widget > .layout-row > .control-tabs)) { padding: 12px 12px 0 !important; border-color: var(--mb-line-strong); border-left-color: color-mix(in srgb, var(--mb-accent) 55%, var(--mb-line-strong)); border-radius: 9px; background: var(--mb-surface) !important; }
+html body:not(#_) .nested-form.panel-styles:not(:has(> .form-widget > .layout-row > .control-tabs)) > .form-widget > .layout-row > .form-tabless-fields { padding-top: 0 !important; }
+
+/* ---------- Details from the kit ---------- */
+/* sort arrows: small and quiet, the sorted column in the accent colour */
+html body:not(#_) .control-list table.table.data thead th:is(.sortable, .sort-asc, .sort-desc) > :is(a, span)::after { margin-left: 5px; font-size: 10px; color: var(--mb-faint) !important; opacity: .8; }
+html body:not(#_) .control-list table.table.data thead th.active:is(.sort-asc, .sort-desc) > :is(a, span) { color: var(--mb-accent-text) !important; }
+html body:not(#_) .control-list table.table.data thead th.active:is(.sort-asc, .sort-desc) > :is(a, span)::after { color: var(--mb-accent) !important; opacity: 1; }
+/* arrows at the ends of a wide table: part of the header row, inside its rounded corner */
+html body:not(#_) .list-scrollable-container::before, html body:not(#_) .list-scrollable-container::after { top: 1px; height: 34px; padding: 12px 8px; background: var(--mb-surface) !important; color: var(--mb-muted); }
+html body:not(#_) .list-scrollable-container::before { left: 1px; border-radius: 11px 0 0 0; }
+html body:not(#_) .list-scrollable-container::after { right: 1px; border-radius: 0 11px 0 0; }
+/* section headings with a line below */
+html body:not(#_) .section-field .field-section { padding: 4px 0 10px; border-bottom: 1px solid var(--mb-line); }
+html body:not(#_) .section-field .field-section .help-block { margin: 0; font-size: 12.5px; }
+/* status labels start with a dot */
+html body:not(#_) .label:not(:empty)::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; opacity: .9; vertical-align: 1px; }
+/* editable tables: the same headings */
+html body:not(#_) .control-table table.headers th { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+/* groups of fields */
+html body:not(#_) fieldset > legend { padding: 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--mb-muted); }
+/* dashboard links */
+html body:not(#_) .report-widget a:not(.btn) { color: var(--mb-accent-text); }
+/* ---------- Form page: one card, with the buttons in a tinted bar at its foot ---------- */
+html body:not(#_) #layout-body form.layout:has(> .layout-row > .form-widget):not(.fancy-layout *, .master-tabs *, .modal *) { border-collapse: separate; padding: 18px 20px 0; border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-bg); box-shadow: var(--mb-shadow); margin-bottom: 20px; }
+html body:not(#_) #layout-body form.layout:has(> .layout-row > .form-widget):not(.fancy-layout *, .master-tabs *, .modal *) > .form-buttons { margin: 0 -20px; padding: 13px 20px !important; border-top: 1px solid var(--mb-line); border-radius: 0 0 11px 11px; background: var(--mb-surface); }
+
+/* ---------- Form sections: titled panels (grouped by sections.js) ---------- */
+html body:not(#_) .form-group.mb-section { float: left; width: 100%; margin: 0 0 18px; padding: 0 17px !important; border: 1px solid var(--mb-line); border-left: 3px solid var(--mb-accent); border-radius: 10px; background: var(--mb-sunken); }
+html body:not(#_) .mb-section > .section-field { float: none; width: auto; margin: 0 -17px 14px; padding: 0 !important; }
+html body:not(#_) .mb-section > .section-field .field-section { padding: 9px 17px; border-bottom: 1px solid var(--mb-line); border-radius: 7px 9px 0 0; background: color-mix(in srgb, var(--mb-accent) 9%, var(--mb-surface)); }
+html body:not(#_) .mb-section > .section-field h4 { margin: 0; font-family: var(--mb-font); font-size: 11px; font-weight: 800; line-height: 18px; letter-spacing: .06em; text-transform: uppercase; color: var(--mb-accent-text); }
+html body:not(#_) .mb-section > .section-field .help-block { margin: 2px 0 0; }
+
+/* ---------- Cards: raised above the page, which shows in dark mode ---------- */
+html body:not(#_) #layout-body form.layout:has(> .layout-row > .form-widget):not(.fancy-layout *, .master-tabs *, .modal *) { background: var(--mb-raised); }
+html.dark body:not(#_) .control-list:has(> table.data), html.dark body:not(#_) .control-list table.table.data > tbody > tr:nth-child(odd):not(:hover):not(.active):not(.selected) > td { background: var(--mb-raised) !important; }
+
+/* ---------- List page: buttons, filters and table in one card ---------- */
+html body:not(#_) #layout-body:has(> .layout-relative > .layout > .layout-row > .layout-cell > .list-widget.list-flush) { padding: 20px !important; }
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .layout-row > .layout-cell > .list-widget.list-flush) { border-collapse: separate; height: auto; border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-raised); box-shadow: var(--mb-shadow); }
+html body:not(#_) #layout-body .layout-cell:has(> .list-widget.list-flush) > .toolbar-widget { padding: 12px 14px 0 !important; }
+html body:not(#_) #layout-body .layout-cell:has(> .list-widget.list-flush) > .control-filter { padding: 4px 14px 12px !important; background: transparent !important; }
+html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush { padding: 0; }
+html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .control-list:has(> table.data) { border: 0; border-radius: 0 0 11px 11px; box-shadow: none; }
+html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .control-list > table.data > thead > tr:first-child > th { border-top: 1px solid var(--mb-line) !important; }
+html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .list-scrollable-container::before, html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .list-scrollable-container::after { border-radius: 0; }
+
+/* sortable columns: an up/down arrow until sorted */
+html body:not(#_) .control-list table.table.data thead th.sortable:not(.active) > :is(a, span)::after { content: "\f0dc"; font-weight: 900; }
+
+/* blocks in dark mode: body like the card, title bar darker */
+html.dark body:not(#_) li.field-repeater-item.field-block-item { background: var(--mb-raised) !important; }
+
+/* ---------- Form with a side column (My account, administrators) ---------- */
+html body:not(#_) form.layout > .layout.responsive-sidebar > .layout-cell:last-child:not(:first-child) { background: var(--mb-surface) !important; border-left: 1px solid var(--mb-line); }
+html body:not(#_) form.layout > .layout.responsive-sidebar .padded-container.layout > .layout > .form-buttons { margin: 0 -20px; padding: 13px 20px !important; border-top: 1px solid var(--mb-line); background: var(--mb-surface); }

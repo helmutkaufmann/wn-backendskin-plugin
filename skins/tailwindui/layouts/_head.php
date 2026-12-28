@@ -86,6 +86,7 @@ foreach ($scripts as $script) {
 <?= $this->makeAssets() ?>
 <!-- The new look, after the base styles so that it wins -->
 <link rel="stylesheet" href="<?= Url::asset('/plugins/mercator/backendskin/assets/theme.css') ?>?v=<?= filemtime(plugins_path('mercator/backendskin/assets/theme.css')) ?>">
+<script defer src="<?= Url::asset('/plugins/mercator/backendskin/assets/sections.js') ?>?v=<?= filemtime(plugins_path('mercator/backendskin/assets/sections.js')) ?>"></script>
 <?= Block::placeholder('head') ?>
 <?= $this->makeLayoutPartial('branding') ?>
 <?= $this->makeLayoutPartial('custom_styles') ?>
