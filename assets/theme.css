@@ -733,3 +733,34 @@ html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a { color
 html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a::after { content: "" !important; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 999px; background: var(--mb-accent); }
 html body:not(#_) .control-tabs.tabs-flush > .tab-content > .tab-pane > .list-widget { padding: 0 18px; }
 @media (max-width: 991px) { html body:not(#_) .field-datepicker .row > [class*="col-md"] + [class*="col-md"] { margin-top: 8px; } }
+
+/* ---------- Record finder: one field with quiet buttons; list flush in its popup ---------- */
+html body:not(#_) .field-recordfinder { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body:not(#_) .field-recordfinder > .form-control { height: 38px; padding-right: 80px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body:not(#_) .field-recordfinder > .btn { border-color: transparent !important; background: transparent !important; box-shadow: none !important; color: var(--mb-muted) !important; }
+html body:not(#_) .field-recordfinder > .btn:is(:hover, :focus-visible) { color: var(--mb-accent-text) !important; }
+html body:not(#_) .field-recordfinder > .btn:focus-visible { outline: 2px solid var(--mb-accent); outline-offset: -4px; }
+html body:not(#_) .modal-content .list-flush .control-list:has(> table.data) { margin: 0 !important; border: 0; border-radius: 0; box-shadow: none; }
+html body:not(#_) .modal-content .list-flush .list-widget { margin: 0 !important; padding: 0 !important; }
+html body:not(#_) .modal-content .list-flush.recordfinder-list { margin: 0 !important; padding: 0 !important; }
+html body:not(#_) .modal-content .recordfinder-list input.form-control { border-width: 0 0 1px !important; border-radius: 0 !important; box-shadow: none !important; padding-left: 18px; }
+
+/* ---------- Media library: single thin lines, no notch, filter as a menu ---------- */
+html body:not(#_) div[data-control="media-manager"] table.table.data { border: 0; }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr td { border: 0 !important; border-bottom: 1px solid var(--mb-line) !important; color: var(--mb-muted); }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr td:first-child { padding-left: 18px !important; color: var(--mb-text); font-weight: 500; }
+html body:not(#_) div[data-control="media-manager"] .panel.triangle-down::before,
+html body:not(#_) div[data-control="media-manager"] .panel.triangle-down::after { display: none; }
+html body:not(#_) div[data-control="media-manager"] h3.section { margin-bottom: 8px; color: var(--mb-muted); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; }
+html body:not(#_) div[data-control="media-manager"] .selector-group { margin: 0 -8px 20px; }
+html body:not(#_) div[data-control="media-manager"] .selector-group > li { margin: 0 0 2px; border: 0 !important; }
+html body:not(#_) div[data-control="media-manager"] .selector-group > li > a { display: flex; align-items: center; gap: 10px; padding: 7px 10px !important; border-radius: 8px; color: var(--mb-text) !important; line-height: 20px; }
+html body:not(#_) div[data-control="media-manager"] .selector-group > li > a > i { flex: none; width: 18px; margin: 0; text-align: center; color: var(--mb-muted); }
+html body:not(#_) div[data-control="media-manager"] .selector-group > li > a:hover { background: var(--mb-hover) !important; }
+html body:not(#_) div[data-control="media-manager"] .selector-group > li.active > a { background: var(--mb-selected) !important; color: var(--mb-accent-text) !important; font-weight: 600; }
+html body:not(#_) div[data-control="media-manager"] .selector-group > li.active > a > i { color: inherit; }
+
+/* Row under the pointer in lists inside popups: light tint instead of solid blue */
+html body:not(#_) .modal-content .control-list table.table.data tbody tr:hover td { background: var(--mb-hover) !important; color: var(--mb-text) !important; }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr.selected td i { color: var(--mb-accent-text) !important; }
+html body:not(#_) div[data-control="media-manager"] [data-control="item-list"] .panel.padding-top:has(> .list-container > table.data) { padding-top: 0; }
