@@ -1,0 +1,43 @@
+tabs:
+    fields:
+        auth_layout:
+            label: mercator.backendskin::lang.branding.auth_layout.label
+            tab: backend::lang.branding.navigation
+            type: balloon-selector
+            span: left
+            default: split
+            options:
+                simple: mercator.backendskin::lang.branding.auth_layout.simple
+                split: mercator.backendskin::lang.branding.auth_layout.split
+        background_image:
+            label: mercator.backendskin::lang.branding.background_image.label
+            commentAbove: mercator.backendskin::lang.branding.background_image.comment
+            tab: backend::lang.branding.navigation
+            span: right
+            type: fileupload
+            mode: image
+            imageHeight: 200
+            trigger:
+              action: show
+              field: auth_layout
+              condition: value[split]
+        menu_location:
+            label: mercator.backendskin::lang.branding.menu_location.label
+            tab: backend::lang.branding.navigation
+            type: balloon-selector
+            span: left
+            default: side
+            options:
+                top: mercator.backendskin::lang.branding.menu_location.top
+                side: mercator.backendskin::lang.branding.menu_location.side
+        icon_location:
+            label: mercator.backendskin::lang.branding.menu_icons.label
+            tab: backend::lang.branding.navigation
+            type: balloon-selector
+            span: left
+            default: inline
+            options:
+                tile: mercator.backendskin::lang.branding.menu_icons.tile
+                inline: mercator.backendskin::lang.branding.menu_icons.inline
+                hidden: mercator.backendskin::lang.branding.menu_icons.hidden
+                only: mercator.backendskin::lang.branding.menu_icons.only

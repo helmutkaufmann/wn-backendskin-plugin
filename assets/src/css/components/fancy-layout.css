@@ -1,0 +1,358 @@
+@layer components {
+
+    .layout.fancy-layout :not(.nested-form) > .form-widget > .layout-row {
+
+        /* form fields */
+        > .form-tabless-fields {
+
+            /*
+             * Core (winter.css) sets an unlayered padding:18px 23px 0 23px on this
+             * container; tighten the top to 6px so the header inputs sit closer to
+             * the breadcrumb and the layout stays compact. Only the top changes —
+             * the 23px sides and 0 bottom are left to core.
+             */
+            @apply pt-1.5 !important;
+
+            label {
+                @apply normal-case text-white text-sm;
+            }
+
+            /*
+             * min-h keeps the header input tall enough for the Winter.Translate
+             * language switcher (.ml-btn), which sizes to its own content (~48px).
+             * Base Winter's header input is ~48px (font-size:35px), so the switcher
+             * fits; TailwindUI's smaller text-lg would otherwise shrink the box and
+             * leave the switcher overhanging the top and bottom.
+             */
+            input[type=text] {
+                @apply
+                    bg-white
+                    bg-opacity-10
+                    text-lg
+                    font-light
+                    px-2
+                    py-1.5
+                    mt-1
+                    min-h-[48px]
+                    focus:bg-opacity-20
+                    !important;
+            }
+
+            /*
+             * Translate positions the switcher at top:1px, which leaves it 1px below
+             * the header input; align it to the input's top edge.
+             */
+            .field-multilingual .ml-btn {
+                @apply top-0 !important;
+            }
+
+            &[disabled="disabled"] {
+                @apply bg-white bg-opacity-20 cursor-not-allowed;
+            }
+        }
+
+        /* form actions */
+        .form-buttons {
+            @apply flex justify-start items-center p-0 my-2;
+
+            /*
+             * Core's :not(.normalized) rule (winter.css) adds an unlayered
+             * padding-top:14px / padding-bottom:5px that beats our layered p-0
+             * above, leaving the toolbar taller than the buttons need. Zero the
+             * vertical padding with !important so the actions sit flush and the
+             * interface stays compact.
+             */
+            @apply py-0 !important;
+
+            /*
+             * "Saving..." loading indicator: core positions it for the old tiny-button
+             * layout (height:90% + fixed child offsets), so with the taller buttons the
+             * text sits near the top. Fill the button space and vertically centre the
+             * text; keep the spinner centred in the left padding gutter.
+             */
+            .loading-indicator {
+                @apply flex items-center !important;
+
+                /*
+                 * Fill the content area. With the vertical padding zeroed above,
+                 * the buttons fill the whole .form-buttons box, so pin the indicator
+                 * flush to it — otherwise "Saving..." centres on core's old padded
+                 * box and drifts above where the buttons now sit.
+                 */
+                top: 0 !important;
+                bottom: 0 !important;
+                height: auto !important;
+                margin-top: 0 !important;
+
+                > div {
+                    /* Static + no margin so the flex box vertically centres the text
+                       (core absolutely-positions it with a negative margin-top). */
+                    @apply static m-0 !important;
+                }
+
+                > span {
+                    /* Centre the spinner vertically. Don't use transform here — the
+                       `spin` keyframes animate transform:rotate, so a translate would
+                       clobber the rotation. Offset by half the span height instead, and
+                       centre the image within the span. */
+                    @apply top-1/2 !important;
+                    margin-top: -20px !important;
+                    background-position: center !important;
+                }
+            }
+
+            span.btn-text {
+                @apply
+                    flex
+                    items-center
+                    text-white
+                    text-sm
+                    px-0
+                    py-1.5 !important;
+
+                a {
+                    @apply text-white hover:no-underline ml-2 !important;
+                }
+            }
+
+            /*
+             * Winter core styles `.form-buttons:not(.normalized) .btn` in the fancy
+             * layout with `padding:0; margin-top:-6px; opacity:0.5` from an *unlayered*
+             * rule, which beats these `@layer components` rules regardless of specificity.
+             * The buttons then render faint, tiny and vertically misaligned with the
+             * "or Cancel" text and the delete button, and the hover border wraps the
+             * padding:0 text. `!important` lets our sizing/opacity/margin actually win.
+             */
+            .btn {
+                &:not(:last-child) {
+                    @apply mr-2 !important;
+                }
+
+                &.btn-default {
+                    @apply
+                        text-white
+                        opacity-100
+                        rounded-md
+                        px-5
+                        py-1.5
+                        mt-0
+                        hover:opacity-80 !important;
+
+                    &.empty {
+                        @apply bg-transparent !important;
+                    }
+
+                    &[class*="oc-icon-"] {
+
+                    }
+                }
+
+                &.btn-primary {
+                    @apply flex items-center;
+
+                    @apply
+                        text-white
+                        opacity-100
+                        bg-transparent
+                        rounded-md
+                        border
+                        border-solid
+                        border-transparent
+                        px-4
+                        py-1.5
+                        mt-0
+                        hover:border-white !important;
+                }
+
+                &.empty {
+                   @apply mt-0 !important;
+                }
+
+                /* Delete: danger colour, kept inline with the actions (not pinned away)
+                   so it stays discoverable. Core renders it icon-only, so surface its
+                   title as a visible "Delete" label. Mirrors the plain-Winter treatment;
+                   the confirm dialog guards accidental clicks. */
+                /* .btn-default in the selector so the red background beats TailwindUI's
+                   own `.btn-default.empty { bg-transparent }` rule (equal specificity,
+                   later source wins). */
+                &.btn-default[data-control="delete-button"] {
+                    @apply ml-auto opacity-100 rounded px-3 py-1 !important;
+                    /* Solid deep brick, clearly darker than the teal toolbar so the pill
+                       separates by value first (a brighter or semi-transparent red sits
+                       at the teal's lightness and either vibrates or muddies to grey). */
+                    background-color: #a5382c !important;
+                    color: #fff !important;
+
+                    /* Only label it when a title is present, matching core: the CMS
+                       and Pages toolbars render it icon-only with no title, where an
+                       empty label still adds its margin as dead space. */
+                    &[title]:not([title=""]):after {
+                        content: attr(title);
+                        @apply ml-[6px];
+                    }
+
+                    &:hover {
+                        background-color: #bc4436 !important;
+                        color: #fff !important;
+                    }
+                }
+            }
+
+            /* right aligned buttons */
+            &-right {
+                @apply flex flex-grow items-center justify-end;
+
+                .btn {
+                    &.btn-primary {
+                        @apply
+                            text-primary
+                            bg-white
+                            rounded-md
+                            px-4
+                            py-1.5
+                            opacity-100
+                            !important;
+                    }
+                }
+            }
+        }
+
+        /* secondary tabs */
+        > .control-tabs.secondary-tabs {
+
+            > div > ul.nav-tabs {
+                @apply flex items-center bg-secondary;
+
+                > li {
+                    @apply flex items-center;
+
+                    > a {
+                        @apply flex items-center text-white px-4 py-2.5;
+
+                        /*
+                         * Suppress the browser's default focus ring, which draws a
+                         * blue "double border" around the white active tab on click.
+                         * Keep a clean keyboard-only indicator; outline-current adapts
+                         * to the tab's text colour (white on inactive tabs, dark
+                         * secondary on the active one).
+                         */
+                        @apply focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current;
+
+                        > .title [class*="icon-"] {
+                            @apply mr-1;
+                        }
+                    }
+
+                    &.active > a {
+                        @apply bg-white text-secondary;
+                    }
+                }
+            }
+
+            /* override for winter.css */
+            &.secondary-content-tabs > div > ul.nav-tabs > li {
+                @apply ml-0;
+            }
+        }
+    }
+}
+
+/*
+ * Winter.Builder editor tabs (permissions, backend menu, …) render as
+ * `.control-tabs.primary-tabs.master-area`. Core only draws the skewed tab
+ * "wings" (span.title:before/:after) for the master browser-tabs and the
+ * secondary content tabs, so these primary tabs lose their sides and the active
+ * tab reads as a bare white rectangle floating on the header. Redraw the wings
+ * for the active tab, matching the master tab shape but white (#fafafa, the
+ * active title background). Scoped to `.master-area`, which is Builder-specific,
+ * so it can't affect core/CMS primary tabs.
+ *
+ * Intentionally UNLAYERED (outside `@layer components`): Tailwind content-scans
+ * `@layer components` and strips plain author rules it deems unused, which would
+ * silently drop these; unlayered author CSS is never purged and its !important
+ * still beats core. See AGENTS.md ("Tailwind purges plain author rules").
+ */
+.control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title {
+    position: relative !important;
+}
+
+.control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title::before,
+.control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title::after {
+    content: ' ' !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 20px !important;
+    height: 100% !important;
+    z-index: 100 !important;
+    background: #fafafa !important;
+}
+
+/*
+ * Dark mode: the active master-area tab title takes the dark canvas colour it
+ * joins, so its wings must follow instead of staying #fafafa, or the tab reads
+ * as a dark pill between two white skewed slivers. Kept here, unlayered,
+ * alongside the base wing rules so it isn't purged. (G19)
+ */
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title::before,
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title::after {
+    background: var(--drk-bg-color-a) !important;
+}
+
+/*
+ * Dark mode: inactive master-area tabs get the same winged shape in the
+ * recessed accent, stacked below the active tab. Core draws them as a flat box
+ * in the overlay colour, which reads as a pale lozenge on the light-mode bar but
+ * as a dark rectangle stamped onto the teal one here.
+ */
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li:not(.active) > a > span.title {
+    position: relative !important;
+    background: var(--drk-accent-recessed) !important;
+    color: #b2bfca;
+}
+
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li:not(.active) > a > span.title::before,
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li:not(.active) > a > span.title::after {
+    content: ' ' !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    width: 20px !important;
+    height: 100% !important;
+    z-index: 90 !important;
+    background: var(--drk-accent-recessed) !important;
+}
+
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li:not(.active) > a > span.title::before {
+    left: -20px !important;
+    border-radius: 8px 0 0 0 !important;
+    transform: skewX(-20deg) !important;
+}
+
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li:not(.active) > a > span.title::after {
+    right: -20px !important;
+    border-radius: 0 8px 0 0 !important;
+    transform: skewX(20deg) !important;
+}
+
+html[data-color-scheme="dark"] .control-tabs.primary-tabs.master-area ul.nav-tabs > li:not(.active) > a > span.title > span {
+    position: relative !important;
+    z-index: 95 !important;
+    border-top-color: transparent !important;
+}
+
+.control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title::before {
+    border-radius: 8px 0 0 0 !important;
+    transform: skewX(-20deg) !important;
+}
+
+.control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title::after {
+    border-radius: 0 8px 0 0 !important;
+    transform: skewX(20deg) !important;
+}
+
+/* Keep the label above the wings so they can't clip the first/last glyph. */
+.control-tabs.primary-tabs.master-area ul.nav-tabs > li.active > a > span.title > span {
+    position: relative !important;
+    z-index: 110 !important;
+}

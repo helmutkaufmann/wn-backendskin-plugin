@@ -1,0 +1,2267 @@
+:root {
+    --drk-bg-color-a: #0d1117;
+    --drk-bg-color-b: #161b22;
+    --drk-bg-color-c: #1b222c;
+    --drk-bg-color-btn: #21262d;
+    --drk-bg-color-inset: #010409;
+    --drk-bg-color-selection: #2c434e;
+    --drk-color: #c9d1d9;
+    --drk-color-danger: #f85149;
+    --drk-color-success: #3fb950;
+    --drk-color-warning: #d29922;
+    --drk-border-color: #30363d;
+    --drk-box-shadow: 0 8px 24px #010409;
+
+    /* Fancy-layout accent (muted teal) — the ONE place to retune the header,
+       breadcrumb, and every tab bar/title/wing so they never drift back to the
+       bright runtime --secondary teal. wing colour always == its title colour. */
+    --drk-accent-bar: #153a45;       /* bar behind tabs + breadcrumb + master/secondary-content containers */
+    --drk-accent-raised: #1a4653;    /* active tab title + wings + header band */
+    --drk-accent-active: #1e515f;    /* current breadcrumb segment / strongest accent */
+    --drk-accent-recessed: #123138;  /* inactive tab title + wings (pushed into the bar) */
+
+    /* Extra dark surfaces (fold in the one-off literals) */
+    --drk-bg-color-raised: #34495e;  /* slate raised surface */
+    --drk-bg-color-hover: #202833;   /* row/item hover */
+    --drk-bg-color-recessed: #0e253c;/* deep navy panels */
+
+    /* Border + text tiers */
+    --drk-border-color-strong: #555; /* mid-grey hairline */
+    --drk-color-muted: #8b949e;      /* secondary text */
+    --drk-color-faint: #777;         /* tertiary text */
+}
+
+@layer components {
+    .btn-darkmode {
+        @apply rounded-sm py-1 w-full text-center text-sm text-gray-700 hover:text-white hover:bg-gray-200 hover:text-gray-900 hover:no-underline dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700;
+
+        > i {
+            @apply text-sm text-center min-w-[1.25em]
+        }
+    }
+
+    html[data-color-scheme="auto"] .btn-darkmode[data-request-data="dark_mode: 'auto'"],
+    html[data-color-scheme="dark"] .btn-darkmode[data-request-data="dark_mode: 'dark'"],
+    html[data-color-scheme="light"] .btn-darkmode[data-request-data="dark_mode: 'light'"]
+    {
+        @apply
+            bg-gray-300 text-gray-700
+            dark:text-gray-300 dark:bg-gray-700;
+    }
+}
+
+.dark {
+    /* Dark accent = auto-derived from the LIVE brand colour. The branding
+       settings emit --brand-secondary (see BrandSetting/custom.less); here we
+       color-mix() it toward the dark base to get dark-safe variants, so the
+       whole fancy/tab/breadcrumb chrome retints from the brand palette with no
+       per-selector overrides. A custom dark palette overrides via
+       --brand-secondary-dark. Percentages match the approved muted teal.
+       (#2da7c7 fallback = the default brand secondary, for when the settings
+       block hasn't emitted the var yet.) */
+    --drk-accent-bar: color-mix(in srgb, var(--brand-secondary-dark, var(--brand-secondary, #2da7c7)) 26%, var(--drk-bg-color-a));
+    --drk-accent-raised: color-mix(in srgb, var(--brand-secondary-dark, var(--brand-secondary, #2da7c7)) 35%, var(--drk-bg-color-a));
+    --drk-accent-active: color-mix(in srgb, var(--brand-secondary-dark, var(--brand-secondary, #2da7c7)) 43%, var(--drk-bg-color-a));
+    --drk-accent-recessed: color-mix(in srgb, var(--brand-secondary-dark, var(--brand-secondary, #2da7c7)) 20%, var(--drk-bg-color-a));
+
+    /* The one colour for "active", links and focus on dark surfaces: the brand
+       secondary, lifted toward white so it stays legible whatever the brand is. */
+    --drk-color-accent: color-mix(in srgb, var(--brand-secondary-dark, var(--brand-secondary, #2da7c7)) 75%, white);
+    --drk-color-accent-hover: color-mix(in srgb, var(--brand-secondary-dark, var(--brand-secondary, #2da7c7)) 50%, white);
+
+    /* Core colour tokens (wintercms/winter#1541), redefined for dark mode. Core
+       paints through these, so most of the backend darkens here rather than
+       selector by selector; the rules below only cover what differs from them.
+       Identity tokens are redefined only where the light value is unreadable on a
+       dark surface or this file already repainted them consistently. */
+    --wn-text: var(--drk-color);
+    --wn-text-heading: var(--drk-color);
+    --wn-text-strong: var(--drk-color);
+    --wn-text-link: var(--drk-color);
+    --wn-text-muted: var(--drk-color-muted);
+    --wn-text-secondary: var(--drk-color-muted);
+    --wn-text-faint: var(--drk-color-faint);
+    --wn-icon-muted: var(--drk-color-muted);
+    --wn-icon-strong: var(--drk-color);
+    --wn-border: var(--drk-border-color);
+    --wn-border-subtle: var(--drk-border-color);
+    --wn-border-focus: var(--drk-border-color);
+    --wn-border-input: var(--drk-border-color);
+    --wn-border-strong: var(--drk-border-color-strong);
+    --wn-surface-canvas: var(--drk-bg-color-a);
+    --wn-surface-raised: var(--drk-bg-color-b);
+    --wn-surface-mid: var(--drk-bg-color-b);
+    --wn-surface-overlay: var(--drk-bg-color-c);
+    --wn-surface-chrome: var(--drk-bg-color-c);
+    --wn-surface-input: var(--drk-bg-color-inset);
+    --wn-surface-hover: var(--drk-bg-color-hover);
+    --wn-surface-selected: var(--drk-bg-color-selection);
+    --wn-surface-stripe: #121922;
+    --wn-surface-accent: #0c121a;
+
+    --wn-table-odd-row: var(--drk-bg-color-b);
+    --wn-table-even-row: #121922;
+    --wn-table-disabled-field: var(--drk-bg-color-inset);
+    --wn-alert-text: var(--drk-color);
+    --wn-alert-text-2: var(--drk-color-muted);
+    --wn-callout-text: var(--drk-color);
+    --wn-callout-warning-header-bg: var(--drk-bg-color-a);
+    --wn-chart-border: var(--drk-border-color);
+    --wn-status-list-text: #bbbbbb;
+    --wn-scoreboard-title: #bbbbbb;
+    --wn-scoreboard-body: var(--drk-color);
+    --wn-scoreboard-description: var(--drk-color-muted);
+    --wn-fileupload-base-bg-2: #43474a;
+
+    body {
+        color: var(--drk-color);
+    }
+
+    /* Core logos (.wn-logo, and the empty-editor watermark) draw logo-dark.svg,
+       whose dark lettering disappears on a dark surface: swap to the white-lettered
+       variant, and dim the watermark with its overlay so it stays a watermark.
+       Root-absolute because Vite would otherwise try to resolve a relative path
+       into core from this repo; on a subdirectory install the logo is simply absent. */
+    .wn-logo,
+    .oc-logo,
+    .layout.control-tabs.wn-logo-transparent:not(.has-tabs),
+    .layout.control-tabs.oc-logo-transparent:not(.has-tabs),
+    .flex-layout-column.wn-logo-transparent:not(.has-tabs),
+    .flex-layout-column.oc-logo-transparent:not(.has-tabs),
+    .layout-cell.wn-logo-transparent,
+    .layout-cell.oc-logo-transparent {
+        background-image: url("/modules/backend/assets/images/logo-light.svg");
+    }
+
+    .layout.control-tabs.wn-logo-transparent:not(.has-tabs):after,
+    .layout.control-tabs.oc-logo-transparent:not(.has-tabs):after,
+    .flex-layout-column.wn-logo-transparent:not(.has-tabs):after,
+    .flex-layout-column.oc-logo-transparent:not(.has-tabs):after,
+    .layout-cell.wn-logo-transparent:after,
+    .layout-cell.oc-logo-transparent:after {
+        background: rgba(13, 17, 23, 0.8);
+    }
+
+    nav#layout-mainmenu {
+        background-color: var(--drk-bg-color-b);
+    }
+
+    nav#layout-mainmenu.navbar ul li.active {
+        border-top: solid 3px var(--drk-color-accent);
+        margin-top: 2px;
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu {
+        background: var(--drk-bg-color-b);
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu:after {
+        border-bottom-color: var(--drk-bg-color-b);
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li a {
+        color: var(--drk-color);
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li a:hover,
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li a:focus {
+        background: var(--drk-bg-color-selection);
+        color: #f0f6fc;
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:first-child a:hover,
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:first-child a:focus {
+        border-radius: 3px 3px 0 0;
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:last-child a:hover,
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:last-child a:focus {
+        border-radius: 0 0 3px 3px;
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:first-child a:hover:after,
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:first-child a:focus:after,
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li:first-child a:active:after {
+        border-bottom-color: var(--drk-bg-color-selection);
+    }
+
+    nav#layout-mainmenu ul li .mainmenu-accountmenu li.divider {
+        background-color: var(--drk-border-color);
+    }
+
+    /* sidenav */
+    nav.layout-sidenav {
+        background: var(--drk-bg-color-b);
+        border-top: 1px solid var(--drk-border-color);
+    }
+
+    #layout-sidenav li.active {
+        background: var(--drk-bg-color-btn);
+        border-left: solid 4px var(--drk-color-accent);
+    }
+
+    #layout-sidenav li.active a:hover {
+        background: var(--drk-bg-color-btn);
+    }
+
+    #layout-sidenav ul li a:hover {
+        background: rgb(110 118 129 / 10%);
+    }
+
+    .sidenav-tree {
+        background-color: var(--drk-bg-color-b);
+    }
+
+    .sidenav-tree ul.top-level > li > div.group:before,
+    .sidenav-tree ul.top-level > li > div.group:after {
+        border-top-color: #13171d;
+    }
+
+    /* .layout-sidenav-container {
+    border-right: solid 1px var(--drk-border-color);
+} */
+    /* End sidenav */
+
+    .close {
+        color: #fff;
+    }
+
+    .close:hover,
+    .close:focus {
+        color: #fff;
+    }
+
+    .table-striped.widget-calcs {
+        color: #bbb;
+    }
+
+    .table-striped > tbody > tr:nth-child(odd) > td {
+        background-color: #1d242e;
+    }
+
+    .text-muted {
+        color: #8b949e;
+    }
+
+    input.form-control.icon.search.growable:focus,
+    input.form-control[name="search"]:focus {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--drk-color-accent) 35%, transparent);
+    }
+
+    .toolbar-widget {
+        .clear-input-text {
+            background-color: var(--drk-bg-color-inset);
+            &:hover, &:focus {
+                color: var(--drk-color);
+            }
+        }
+    }
+
+    .select2-dropdown {
+        color: var(--drk-color);
+        background-color: var(--drk-bg-color-b);
+        border: 1px solid var(--drk-border-color);
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    .select2-container--default .select2-selection {
+        border: 1px solid var(--drk-border-color);
+        box-shadow: 0 0 transparent;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: var(--drk-color);
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow b:before {
+        color: var(--drk-color);
+    }
+
+    .select2-container--default .select2-search--dropdown .select2-search__field {
+        color: var(--drk-color);
+        background-color: var(--drk-bg-color-a);
+        border: 1px solid var(--drk-border-color);
+        box-shadow: none;
+    }
+
+    .select2-container--default .select2-search--dropdown .select2-search__field:focus {
+        border-color: var(--drk-color-accent);
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--drk-color-accent) 35%, transparent);
+    }
+
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: rgb(110 118 129 / 10%);
+        color: var(--drk-color);
+    }
+
+    .select2-container--default .select2-results__option[aria-selected="true"] {
+        color: #fff;
+        background-color: rgb(110 118 129 / 10%);
+    }
+
+    .control-balloon-selector ul li {
+        background: #373838;
+        color: var(--drk-color);
+    }
+
+    .control-balloon-selector ul li.active {
+        background: var(--drk-bg-color-selection) !important;
+    }
+
+    /* tooltip */
+    .tooltip-inner {
+        background: #d1d1d1;
+        color: #000;
+    }
+
+    .tooltip.top .tooltip-arrow {
+        border-top-color: #d1d1d1;
+    }
+
+    .tooltip.bottom .tooltip-arrow {
+        border-bottom-color: #d1d1d1;
+    }
+
+    .tooltip.left .tooltip-arrow {
+        border-left-color: #d1d1d1;
+    }
+
+    .tooltip.right .tooltip-arrow {
+        border-right-color: #d1d1d1;
+    }
+
+    /* End tooltip */
+
+    /* Dashboard */
+    .report-widget {
+        background: var(--drk-bg-color-c);
+    }
+
+    .report-widget h3 {
+        color: #c8c8c8;
+    }
+
+    .report-container > ul .item .content .widget-control {
+        color: #646464;
+        text-shadow: 0 1px 0 #a5a5a5;
+    }
+
+    .report-container > ul .item .content .widget-control:hover {
+        color: var(--drk-color);
+    }
+
+    .widget-welcome .welcome-logo {
+        background: inherit;
+    }
+
+    .widget-welcome .welcome-message {
+        color: #bbbbbb;
+    }
+
+    .widget-welcome .welcome-message strong {
+        color: #c8c8c8;
+    }
+
+    .control-status-list > ul li .status-text.success {
+        color: var(--drk-color-success);
+    }
+
+    .text-success {
+        color: var(--drk-color-success);
+    }
+
+    .control-status-list > ul li .status-text.warning {
+        color: var(--drk-color-warning);
+    }
+
+    .report-widget a:not(.btn) {
+        color: var(--drk-color-accent);
+    }
+
+    .report-widget a:not(.btn):hover,
+    .report-widget a:not(.btn):focus {
+        color: var(--drk-color-accent-hover);
+    }
+
+    .dropdown-menu .dropdown-container > ul {
+        background-color: var(--drk-bg-color-c);
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    .dropdown-menu .dropdown-container > ul:after {
+        border-bottom-color: var(--drk-bg-color-c);
+    }
+
+    .dropdown-menu .dropdown-container > ul li.first-item a:hover:after,
+    .dropdown-menu .dropdown-container > ul li.first-item a:focus:after,
+    .dropdown-menu .dropdown-container > ul li.first-item a:active:after {
+        border-bottom-color: var(--drk-bg-color-selection);
+    }
+
+    .dropdown-menu .dropdown-container > ul li a {
+        color: var(--drk-color);
+        border-left: 1px solid var(--drk-border-color);
+        border-right: 1px solid var(--drk-border-color);
+    }
+
+    .dropdown.dropup .dropdown-menu .dropdown-container > ul:before {
+        border-top-color: var(--drk-border-color);
+    }
+
+    .dropdown.dropup .dropdown-menu .dropdown-container > ul:after {
+        border-top-color: var(--drk-bg-color-c);
+    }
+
+    .dropdown-menu .dropdown-container > ul:first-child {
+        border-top: 1px solid var(--drk-border-color);
+    }
+
+    .dropdown-menu .dropdown-container > ul:last-child {
+        border-bottom: 1px solid var(--drk-border-color);
+    }
+
+    .dropdown-menu .dropdown-container > ul li a:hover,
+    .dropdown-menu .dropdown-container > ul li a:focus {
+        color: #f0f6fc;
+        background-color: var(--drk-bg-color-selection);
+    }
+
+    .dropdown.dropup .dropdown-menu .dropdown-container > ul li.last-item a:hover:after,
+    .dropdown.dropup .dropdown-menu .dropdown-container > ul li.last-item a:focus:after,
+    .dropdown.dropup .dropdown-menu .dropdown-container > ul li.last-item a:active:after {
+        border-top-color: var(--drk-bg-color-selection);
+    }
+
+    .report-container .manage-widgets:hover {
+        border-color: var(--drk-color-accent);
+        color: #f0f6fc;
+        background-color: var(--drk-bg-color-selection);
+    }
+
+    .report-container .dropdown.open .manage-widgets {
+        background-color: var(--drk-bg-color-selection);
+        color: #f0f6fc;
+        border-color: var(--drk-color-accent);
+    }
+
+    /* END Dashboard */
+
+    /* CMS */
+    .control-scrollpanel {
+        background-color: var(--drk-bg-color-c);
+        border-right: solid 1px var(--drk-border-color);
+    }
+
+    .control-treeview {
+        ol li {
+            > div {
+                a {
+                    color: #c5c5c5;
+                }
+                .submenu {
+                    filter: grayscale(100%);
+                    ::before,
+                    ::after {
+                        filter: grayscale(100%);
+                    }
+                }
+            }
+
+            > div:hover,
+            &.dragged div {
+                background-color: var(--drk-bg-color-hover) !important;
+            }
+
+            /* Core paints the active row (and its 1px edge lines) with
+               --wn-text-faint, which is a text colour here. */
+            &.active > div,
+            &.active > div > span.borders:before,
+            &.active > div > span.borders:after {
+                background-color: var(--drk-bg-color-selection);
+            }
+        }
+    }
+
+    .control-filelist {
+        ul li {
+            a:hover {
+                background: rgb(110 118 129 / 10%);
+            }
+            a span.title {
+                color: #c5c5c5;
+            }
+            a span.description strong {
+                color: #569cd6;
+            }
+
+            &.active {
+                a,
+                a:hover,
+                a:focus {
+                    background: var(--drk-bg-color-selection);
+                }
+            }
+            &.group {
+                > h4 a,
+                > div.group > h4 a {
+                    color: #fff;
+                }
+            }
+        }
+
+        &.component-list ul li div.group i {
+            color: #fff;
+            background: var(--drk-bg-color-c);
+            border-top: 1px solid var(--drk-border-color);
+        }
+
+        p.no-data {
+            color: var(--drk-color-muted);
+        }
+
+        &.filelist-hero {
+            ul li {
+
+                &.separator {
+                    background: var(--drk-bg-color-a);
+                    border-bottom-color: var(--drk-border-color);
+                    &:before {
+                        border-top-color: var(--drk-bg-color-a);
+                    }
+                    &:after {
+                        border-top-color: var(--drk-border-color);
+                    }
+                }
+
+                h5 {
+                    color: var(--drk-color);
+                }
+
+                > a {
+                    border-bottom-color: var(--drk-border-color);
+                }
+
+                &.active > a {
+                    border-bottom-color: var(--drk-bg-color-selection);
+
+                    > span.borders:before {
+                        background-color: var(--drk-bg-color-selection);
+                    }
+                }
+            }
+
+            &.single-level ul li:hover > a {
+                background: #202833;
+            }
+        }
+    }
+
+    .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.secondary-tabs > div > ul.nav-tabs > li.active > a {
+        color: var(--drk-color);
+    }
+    .fancy-layout .control-tabs.has-tabs > div.tab-content,
+    .fancy-layout.control-tabs.has-tabs > div.tab-content {
+        background: var(--drk-bg-color-a) !important;
+    }
+
+    /* ================================================================
+       Fancy-layout accent (G16 + tab wings) — centralised on the
+       --drk-accent-* vars (declared in :root). The bright runtime
+       --secondary teal leaks onto any tab bar/title/WING we don't
+       override, so for every tab type: bar → --drk-accent-bar, active
+       title AND its wings → --drk-accent-raised, inactive title AND its
+       wings → --drk-accent-recessed. Retune all of it from :root.
+       ================================================================ */
+
+    /* Header band + primary-tab nav bar. Scoped to the top-level form like
+       core's fancy-layout rules, so a nested form's fields and tabs don't pick
+       up the header colour. */
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .form-tabless-fields,
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.primary-tabs > div > ul.nav-tabs {
+        background-color: var(--drk-accent-raised) !important;
+    }
+
+    /* Breadcrumb: the whole structure on the accent scale, as core draws it in
+       light mode from the brand colour (which the runtime brand CSS would
+       otherwise keep bright here): recessed segments whose arrow tips match them,
+       header-coloured separators, and the current segment raised. */
+    .fancy-layout .control-breadcrumb {
+        background-color: var(--drk-accent-bar) !important;
+    }
+
+    .fancy-layout .control-breadcrumb li {
+        background-color: var(--drk-accent-recessed) !important;
+    }
+
+    .fancy-layout .control-breadcrumb li::after {
+        border-left-color: var(--drk-accent-recessed) !important;
+    }
+
+    .fancy-layout .control-breadcrumb li:not(:last-child)::before {
+        border-left-color: var(--drk-accent-raised) !important;
+    }
+
+    .fancy-layout .control-breadcrumb li:last-child,
+    .fancy-layout .control-breadcrumb li.active {
+        background-color: var(--drk-accent-active) !important;
+    }
+
+    .fancy-layout .control-breadcrumb li:last-child::after,
+    .fancy-layout .control-breadcrumb li.active::after {
+        border-left-color: var(--drk-accent-active) !important;
+    }
+
+    .fancy-layout .control-breadcrumb li:last-child::before {
+        border-left-color: var(--drk-accent-bar) !important;
+    }
+
+    /* Master-tabs (Builder/CMS document "browser" tabs) — bar */
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container {
+        background-color: var(--drk-accent-bar) !important;
+    }
+
+    /* Master-tabs active title + wings */
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container > ul.nav-tabs > li.active a > span.title,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container > ul.nav-tabs > li.active a > span.title,
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container > ul.nav-tabs > li.active a > span.title:before,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container > ul.nav-tabs > li.active a > span.title:before,
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container > ul.nav-tabs > li.active a > span.title:after,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container > ul.nav-tabs > li.active a > span.title:after {
+        background-color: var(--drk-accent-raised) !important;
+    }
+
+    /* Master-tabs inactive title + wings (wings leaked bright teal before) */
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container > ul.nav-tabs > li:not(.active) a > span.title,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container > ul.nav-tabs > li:not(.active) a > span.title,
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container > ul.nav-tabs > li:not(.active) a > span.title:before,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container > ul.nav-tabs > li:not(.active) a > span.title:before,
+    body.fancy-layout .master-tabs.control-tabs > div > div.tabs-container > ul.nav-tabs > li:not(.active) a > span.title:after,
+    .master-tabs.control-tabs.fancy-layout > div > div.tabs-container > ul.nav-tabs > li:not(.active) a > span.title:after {
+        background-color: var(--drk-accent-recessed) !important;
+    }
+
+    /* Secondary-content-tabs bar */
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs.primary-collapsed > div > ul.nav-tabs {
+        background-color: var(--drk-accent-bar) !important;
+    }
+
+    /* Secondary-content-tabs: the active tab (title + wings) takes the surface of
+       the editor toolbar it sits on, the way it takes the editor's white in light
+       mode. fancy-layout.css gives its link bg-white, which showed as white edges
+       round the tab, and core draws inactive wings in literal white. */
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs > div > ul.nav-tabs > li.active a > span.title,
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs > div > ul.nav-tabs > li.active a > span.title:before,
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs > div > ul.nav-tabs > li.active a > span.title:after {
+        background-color: var(--drk-bg-color-c) !important;
+    }
+
+    .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs > div > ul.nav-tabs > li.active > a {
+        background-color: transparent;
+    }
+
+    /* The editor toolbar under these tabs has a white top border, invisible on
+       white in light mode but a bright line under the tabs here. */
+    .fancy-layout .control-tabs.secondary-content-tabs .field-richeditor .fr-toolbar {
+        border-top-color: var(--drk-bg-color-c);
+    }
+
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs > div > ul.nav-tabs > li:not(.active) a > span.title:before,
+    .fancy-layout *:not(.nested-form):not(.modal-body) > .form-widget > .layout-row > .control-tabs.secondary-tabs.secondary-content-tabs > div > ul.nav-tabs > li:not(.active) a > span.title:after {
+        background-color: transparent;
+    }
+
+    /* Plain secondary tabs (fancy-layout.css paints the bar bg-secondary and the
+       active tab bg-white): bar → --drk-accent-bar, and the active tab takes the
+       page background so it joins the content below, as it does in light mode.
+       Left alone, the bar glowed bright brand teal and the active tab was white
+       behind light text (~1.5:1). */
+    .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.secondary-tabs:not(.secondary-content-tabs) > div > ul.nav-tabs {
+        background-color: var(--drk-accent-bar);
+    }
+
+    .fancy-layout :not(.nested-form) > .form-widget > .layout-row > .control-tabs.secondary-tabs:not(.secondary-content-tabs) > div > ul.nav-tabs > li.active > a {
+        background-color: var(--drk-bg-color-a);
+        color: var(--drk-color);
+    }
+
+    /* Froala richtext editor */
+    .field-richeditor {
+        .fr-view {
+            @apply prose-invert;
+        }
+    }
+
+    .field-markdowneditor {
+        .editor-preview {
+            @apply prose-invert;
+        }
+    }
+
+    /* G13: markdown/rich preview tables keep light gray-200 cell borders even
+       under prose-invert — darken them explicitly. */
+    .field-markdowneditor .editor-preview table,
+    .field-markdowneditor .editor-preview table td,
+    .field-markdowneditor .editor-preview table th,
+    .field-richeditor .fr-view table,
+    .field-richeditor .fr-view table td,
+    .field-richeditor .fr-view table th {
+        border-color: var(--drk-border-color);
+    }
+
+    .control-assetlist ul li:hover,
+    .control-assetlist ul li a.link:hover {
+        background: var(--drk-bg-color-hover);
+    }
+
+    .control-assetlist ul li.active a,
+    .control-assetlist ul li.active a.link {
+        background: var(--drk-bg-color-selection);
+    }
+
+    .control-assetlist p.parent.parent a.link:after {
+        font-size: 7px;
+        color: #fff;
+    }
+
+    .control-assetlist p.parent a.link:hover {
+        background: #000 !important;
+    }
+
+    .control-assetlist p.parent.parent a.link {
+        background-color: var(--drk-bg-color-a);
+        color: var(--drk-color);
+    }
+
+    .component-list .components div.layout div.layout-row div.layout-cell {
+        border-top: 1px solid var(--drk-border-color);
+    }
+
+    .draggable-component-item:hover,
+    .component-list .components div.layout-cell:hover,
+    .component-list .components div.layout div.layout-row div.layout-cell:hover,
+    div.control-componentlist div.components div.layout-cell:hover {
+        background: #202833;
+    }
+
+    div.control-componentlist div.components div.layout-cell {
+        background: var(--drk-bg-color-b);
+    }
+
+    div.control-componentlist div.components div.layout-cell:hover {
+        background: var(--drk-bg-color-c);
+    }
+
+    div.control-componentlist div.components div.layout-cell > div.popover-highlight {
+        background: var(--drk-bg-color-c) !important;
+        border: 1px solid var(--drk-border-color);
+    }
+
+    .draggable-component-item > div:after,
+    .component-list .components div.layout-cell > div:after,
+    div.control-componentlist div.components div.layout-cell > div:after {
+        text-shadow: 0 0 1px var(--drk-color-accent);
+    }
+
+    .component-list .components div.layout div.layout-row div.layout-cell > div:before {
+        text-shadow: 0 0 1px var(--drk-color-accent);
+    }
+
+    .component-list .components div.layout-cell > div span.description,
+    div.control-componentlist div.components div.layout-cell > div span.description {
+        color: var(--drk-color-muted);
+    }
+
+    div.control-componentlist div.components div.layout-cell > div span.alias {
+        color: var(--drk-color-muted);
+    }
+
+    #cms-master-tabs .form-buttons .btn.btn-primary {
+        color: #fff;
+        border: none;
+    }
+
+    #cms-master-tabs .form-buttons .btn.btn-primary:hover {
+        background-color: transparent;
+    }
+
+    #cms-master-tabs.fancy-layout .control-tabs.primary-tabs > div > ul.nav-tabs > li a span.title {
+        margin: -2px 0px;
+        background: var(--drk-bg-color-a);
+        padding: 5px 5px 3px 5px;
+    }
+
+    #cms-master-tabs .control-tabs.primary-tabs > div > ul.nav-tabs > li a > span.title > span {
+        border-top: solid 2px #555;
+        margin-top: -5px;
+    }
+
+    #cms-master-tabs .control-tabs.secondary-tabs > div > ul.nav-tabs > li a > span.title > span {
+        border-top: 0;
+    }
+
+    /* END - CMS */
+
+    /* backend/media */
+    .whiteboard {
+        background: var(--drk-bg-color-b);
+    }
+
+    .nav.selector-group li.active a {
+        color: var(--drk-color-accent);
+    }
+
+    ul.tree-path li.root a {
+        color: var(--drk-color);
+    }
+
+    table.name-value-list td {
+        color: var(--drk-color);
+    }
+
+    div.panel.triangle-down:after {
+        border-top-color: var(--drk-bg-color-b);
+    }
+
+    div.panel.triangle-down:before {
+        border-top-color: var(--drk-border-color);
+    }
+
+    div[data-control="media-manager"] .sidebar-image-placeholder {
+        box-sizing: content-box;
+        background-image: -webkit-linear-gradient(45deg, #0d1117 25%, transparent 25%, transparent 75%, #0d1117 75%, #0d1117),
+            -webkit-linear-gradient(45deg, #0d1117 25%, transparent 25%, transparent 75%, #0d1117 75%, #0d1117);
+        background-position: 0 0, 10px 10px;
+        background-size: 21px 21px;
+        background-color: var(--drk-bg-color-c);
+    }
+
+    div[data-control="media-manager"] .sidebar-image-placeholder i.icon-level-up {
+        color: var(--drk-color-muted);
+    }
+
+    div[data-control="media-manager"] .sidebar-image-placeholder p {
+        color: var(--drk-color-muted);
+        background: var(--drk-bg-color-b);
+    }
+
+    #MediaManager-manager-filters .nav > li > a:hover,
+    #MediaManager-manager-filters .nav > li > a:focus {
+        background: var(--drk-bg-color-btn);
+        color: var(--drk-color);
+    }
+
+    div[data-control="media-manager"] .media-list.list li {
+        background: #555;
+        border: 1px solid #777;
+    }
+
+    div[data-control="media-manager"] .media-list li h4 {
+        color: var(--drk-color);
+    }
+
+    div[data-control="media-manager"] .media-list li[data-item-type="folder"] h4 {
+        color: var(--drk-color);
+    }
+
+    div[data-control="media-manager"] .media-list li[data-item-type="file"] h4 {
+        color: var(--drk-color);
+    }
+
+    div[data-control="media-manager"] table.table tr[data-item-type=folder] i.icon-folder {
+        color: #ce9178;
+    }
+
+    div[data-control="media-manager"] table.table tr[data-item-type=folder].selected i.icon-folder {
+        color: inherit;
+    }
+
+    tr[data-item-type="file"] .item-title {
+        color: var(--drk-color);
+    }
+
+    [data-control="preview-sidebar"] .panel [data-label="title"] {
+        color: var(--drk-color);
+    }
+
+    div[data-control="media-manager"] .upload-progress {
+        background: inherit;
+    }
+
+    /* END - backend/media */
+
+    /* List - Список */
+    .list-scrollable-container:after,
+    .list-scrollable-container:before {
+        background: var(--drk-bg-color-a);
+    }
+
+    .list-widget table {
+        border-left: 1px solid var(--drk-border-color);
+    }
+
+    .control-table .control-scrollbar table.data tr:last-child td {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .control-filter {
+        color: #fff;
+        background-color: #1a2938;
+        border-top: 1px solid #34495e;
+        border-bottom: 1px solid #34495e;
+    }
+
+    table.table.data {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    table.table.data tbody td,
+    table.table.data tbody th {
+        border-top: 1px solid var(--drk-border-color);
+    }
+
+    table.table.data tbody tr.active td {
+        color: var(--drk-color);
+    }
+
+    table.table.data tbody tr.active td,
+    table.table.data tbody tr.active th {
+        background-color: #0e253c;
+    }
+
+    table.table.data tbody tr.rowlink:not(.nolink):active td {
+        background: #395169 !important;
+        color: var(--drk-color);
+        ;
+    }
+
+    table.table.data tbody tr.rowlink:not(.nolink):hover td,
+    table.table.data tbody tr:not(.no-data).selected td {
+        background: #192634 !important;
+        color: var(--drk-color);
+        ;
+    }
+
+    table.table.data thead td > a,
+    table.table.data thead th > a,
+    table.table.data thead td > span,
+    table.table.data thead th > span {
+        color: var(--drk-color);
+    }
+
+    .control-list table.table.data .list-setup a {
+        color: var(--drk-color);
+    }
+
+    table.table.data thead td > a:hover,
+    table.table.data thead th > a:hover,
+    table.table.data thead td > span:hover,
+    table.table.data thead th > span:hover {
+        color: var(--drk-color-accent);
+    }
+
+    .control-filter a,
+    .control-filter .custom-checkbox label {
+        color: #c3c3c3;
+    }
+
+    .control-filter > .filter-scope:hover,
+    .control-filter > .filter-scope.active,
+    .control-filter > .filter-scope:hover.custom-checkbox label,
+    .control-filter > .filter-scope.active.custom-checkbox label {
+        color: var(--drk-color-accent);
+    }
+
+    .control-filter > .filter-scope:hover .filter-label,
+    .control-filter > .filter-scope.active .filter-label {
+        color: var(--drk-color-accent);
+    }
+
+    .control-filter > .filter-has-popover:hover {
+        color: var(--drk-color-accent);
+    }
+
+    .control-filter > .filter-has-popover:hover .filter-label {
+        color: var(--drk-color-accent);
+    }
+
+    .control-filter-popover .filter-items {
+        background-color: #353535;
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .control-filter-popover .filter-items a,
+    .control-filter-popover .filter-active-items a {
+        color: #999;
+    }
+
+    .control-filter-popover .filter-items,
+    .control-filter-popover .filter-active-items {
+        background-color: var(--drk-bg-color-b);
+    }
+
+    .control-filter-popover .filter-items a:hover,
+    .control-filter-popover .filter-active-items a:hover {
+        background-color: var(--drk-bg-color-c);
+        color: var(--drk-color);
+    }
+
+    table.table.data thead td,
+    table.table.data thead th {
+        border-top: 1px solid #34495e !important;
+        border-bottom: 1px solid #34495e !important;
+        border-color: var(--drk-border-color);
+    }
+
+    table.table.data .list-checkbox {
+        border-right: 1px solid var(--drk-border-color);
+    }
+
+    /* List totals header/footer rows: core paints them light #f2f2f2 bands. */
+    table.table.data tr.table-totals,
+    table.table.data tr.table-totals td,
+    table.table.data tr.table-totals th {
+        background-color: var(--drk-bg-color-b);
+        color: var(--drk-color);
+        border-color: var(--drk-border-color);
+    }
+
+    table.table.data thead th.sort-asc.active {
+        background: var(--drk-bg-color-selection);
+    }
+
+    table.table.data thead th.sort-desc.active {
+        background: var(--drk-bg-color-selection);
+    }
+
+    table.table.data tbody tr.active:nth-child(even) td,
+    table.table.data tbody tr.active:nth-child(even) th {
+        background-color: #0e253c;
+    }
+
+    .field-checkboxlist .checkboxlist-controls > div > a:hover > i {
+        color: var(--drk-color-accent);
+    }
+
+    .custom-checkbox label:before,
+    .custom-radio label:before {
+        background-color: #8a8a8a;
+        border: 1px solid #d6d6d6;
+        box-shadow: none;
+    }
+
+    .field-fileupload.style-file-single {
+        background-color: #000;
+        border-color: var(--drk-border-color);
+        -webkit-box-shadow: none;
+        box-shadow: none;
+    }
+
+    .field-fileupload.style-file-multi .upload-object:nth-child(odd) {
+        background-color: #3b3b3b;
+    }
+
+    .field-fileupload.style-file-multi .upload-object:nth-child(even) {
+        background-color: #565656;
+    }
+
+    .field-fileupload.style-file-multi .upload-files-container {
+        border: 1px solid #777;
+    }
+
+    .field-fileupload.style-file-multi .upload-object {
+        border-bottom: 1px solid #777;
+    }
+
+    .field-fileupload.style-file-multi .upload-object .info h4,
+    .field-fileupload.style-file-multi .upload-object .info p {
+        color: #d6d6d6;
+    }
+
+    .field-fileupload .upload-object.is-error .info h4 {
+        color: var(--drk-color-danger);
+    }
+
+    .control-list p.no-data {
+        color: var(--drk-color-muted);
+    }
+
+    /* breadcrumb */
+    .control-breadcrumb {
+        border: solid 1px var(--drk-border-color);
+    }
+
+    .control-breadcrumb li:last-child {
+        color: var(--drk-color);
+    }
+
+    /* END - breadcrumb */
+
+    /* Form */
+    .loading-indicator-container .loading-indicator {
+        background-color: var(--drk-bg-color-a);
+    }
+
+    label {
+        color: var(--drk-color);
+    }
+
+    .help-block {
+        color: #a0a0a0;
+    }
+
+    .form-control {
+        color: var(--drk-color);
+        background-color: #010409;
+        border-color: var(--drk-border-color);
+        box-shadow: 0 0 transparent;
+    }
+
+    .custom-switch input:checked~span {
+        background-color: #238636;
+    }
+
+    div[data-control="sensitive"] a[data-toggle],
+    div[data-control="sensitive"] a[data-copy] {
+        background-color: var(--drk-bg-color-inset);
+        color: var(--drk-color);
+        border-color: var(--drk-border-color);
+    }
+
+    .field-recordfinder {
+        border-color: var(--drk-border-color);
+    }
+
+    .field-section h4 {
+        color: var(--drk-color);
+    }
+
+    /* Fieldset form widget: core gives it a light #f5f5f5 panel — darken it. */
+    .fieldset {
+        background-color: var(--drk-bg-color-inset);
+        border-color: var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    .field-repeater li.field-repeater-item {
+        background: var(--drk-bg-color-b);
+        border-color: var(--drk-border-color);
+        box-shadow: none;
+    }
+
+    .field-fileupload.style-image-multi .upload-object {
+        background: #313131;
+        border: 1px solid #7b7b7b;
+    }
+
+    .field-fileupload .upload-object h4 {
+        color: var(--drk-color);
+    }
+
+    .field-mediafinder.style-image-single .find-button {
+        background: #43474a;
+        border: 2px dotted #898989;
+    }
+
+    .field-mediafinder.style-image-single .find-button .find-button-icon:before {
+        color: var(--drk-color);
+    }
+
+    .field-mediafinder.style-file-single {
+        background-color: #43474a;
+        border: 1px solid var(--drk-border-color);
+        box-shadow: inset 0 1px 0 #6a6a6a, 0 1px 0 #6a6a6a;
+    }
+
+    .field-mediafinder.style-file-single .find-button {
+        color: #bbb;
+    }
+
+    .field-mediafinder.style-file-single .find-button:hover {
+        color: var(--drk-color);
+        background-color: var(--drk-bg-color-btn);
+    }
+
+    .field-mediafinder .find-object h4 {
+        color: var(--drk-color);
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        color: var(--drk-color);
+        background: rgb(56 139 253 / 15%);
+        border-color: var(--drk-border-color);
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-search--inline .select2-search__field {
+        color: var(--drk-color);
+    }
+
+    .field-fileupload .upload-object .info h4 a,
+    .field-fileupload .upload-object .meta a.upload-remove-button {
+        color: var(--drk-color-danger);
+    }
+
+    .field-fileupload .upload-object .meta a.drag-handle {
+        color: var(--drk-color-muted);
+    }
+
+    .form-preview {
+        background: var(--drk-bg-color-b);
+        border: 1px solid var(--drk-border-color);
+    }
+
+    .nested-form.panel-styles {
+        background: var(--drk-bg-color-c);
+        border-color: var(--drk-border-color);
+        box-shadow: inset 0 1px 0 rgb(0 154 247 / 25%), 0 1px 0 rgb(30 94 145);
+    }
+
+    .field-section {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    /* Input-group addons (e.g. the email/URL field icons): core paints them a
+       literal #eee that has no token, so they would stay a light box. */
+    .input-group-addon {
+        background-color: var(--drk-bg-color-btn);
+        border-color: var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    /* END - Form */
+
+    /* texteditors */
+    .fr-box.fr-basic .fr-wrapper,
+    .ace-github,
+    .field-markdowneditor {
+        background: var(--drk-bg-color-b);
+    }
+    .fr-box.fr-basic .fr-element,
+    .ace-github,
+    .ace-github .ace_cursor {
+        color: var(--drk-color);
+    }
+    .ace-github .ace_marker-layer .ace_selection {
+        background: var(--drk-bg-color-selection);
+    }
+
+    /* Editor toolbars: core ships them light #f2f2f2. Darken the bar, its
+       border and its buttons for both the markdown editor and Froala. */
+    .control-toolbar.editor-toolbar,
+    .fr-toolbar,
+    .fr-toolbar.fr-top {
+        background: var(--drk-bg-color-c);
+        border-color: var(--drk-border-color);
+    }
+
+    .control-toolbar.editor-toolbar .btn {
+        color: var(--drk-color);
+    }
+
+    .control-toolbar.editor-toolbar .btn:hover,
+    .control-toolbar.editor-toolbar .btn:focus {
+        color: #fff;
+        background: var(--drk-bg-color-btn);
+    }
+
+    .fr-toolbar .fr-command.fr-btn,
+    .fr-toolbar .fr-command.fr-btn i,
+    .fr-toolbar .fr-command.fr-btn svg path {
+        color: var(--drk-color);
+    }
+
+    .fr-toolbar .fr-command.fr-btn:hover,
+    .fr-toolbar .fr-command.fr-btn:focus,
+    .fr-toolbar .fr-command.fr-btn.fr-active {
+        background: var(--drk-bg-color-btn);
+    }
+
+    .fr-toolbar .fr-command.fr-btn.fr-active,
+    .fr-toolbar .fr-command.fr-btn.fr-active i,
+    .fr-toolbar .fr-command.fr-btn.fr-active svg path {
+        color: #fff;
+        fill: #fff;
+    }
+
+    .fr-toolbar .fr-more-toolbar,
+    .fr-toolbar.fr-toolbar .fr-newline {
+        background: var(--drk-bg-color-c);
+    }
+
+    .fr-toolbar .fr-separator {
+        background: var(--drk-border-color);
+    }
+
+    /* Jodit richtext editor: most of it follows the --jd-* colours set on
+       html.dark at the end of this file. These are the colours that core's
+       richeditor.less and Jodit set directly. */
+    .field-richeditor .jodit-toolbar__box:not(:empty) {
+        background: var(--drk-bg-color-c);
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .field-richeditor .jodit-wysiwyg {
+        color: var(--drk-color);
+    }
+
+    .jodit-popup .jodit-ui-form .jodit-ui-input__label,
+    .jodit-popup .jodit-ui-form .jodit-ui-select__label,
+    .jodit-dialog .jodit-ui-form .jodit-ui-input__label,
+    .jodit-dialog .jodit-ui-form .jodit-ui-select__label {
+        color: var(--drk-color-muted);
+    }
+
+    .jodit-popup .jodit-ui-form .jodit-ui-checkbox__label,
+    .jodit-dialog .jodit-ui-form .jodit-ui-checkbox__label {
+        color: var(--drk-color);
+    }
+
+    .jodit-ui-button_variant_default,
+    .jodit-ui-button_variant_secondary,
+    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary,
+    .jodit-dialog .jodit-dialog__footer .jodit-ui-button_variant_primary {
+        background: var(--drk-bg-color-btn);
+        border: 1px solid var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    .jodit-ui-button_variant_default:hover:not([disabled]),
+    .jodit-ui-button_variant_secondary:hover:not([disabled]),
+    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary:hover:not([disabled]),
+    .jodit-dialog .jodit-dialog__footer .jodit-ui-button_variant_primary:hover:not([disabled]) {
+        background: var(--drk-bg-color-hover);
+        color: #fff;
+    }
+
+    /* Dialogs, such as the one that sets the first number of a list */
+    .jodit-dialog__panel {
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    /* The half of a list button under the pointer */
+    .jodit-toolbar-button_ol,
+    .jodit-toolbar-button_ul {
+        --richeditor-split-hover: rgba(255, 255, 255, .08);
+    }
+
+    .jodit-ui-input__input[disabled],
+    .jodit-ui-select__input[disabled],
+    .jodit-ui-text-area__input[disabled] {
+        background-color: var(--drk-bg-color-a);
+    }
+
+    /* Dropdowns of commands that plugins register with the Froala API */
+    .jodit-popup .fr-dropdown-menu .fr-command {
+        color: var(--drk-color);
+    }
+
+    .jodit-popup .fr-dropdown-menu .fr-command:hover,
+    .jodit-popup .fr-dropdown-menu .fr-command:focus {
+        background: var(--drk-bg-color-btn);
+    }
+
+    /* Snippet, video and audio blocks in the editor content */
+    .control-richeditor figure[data-ui-block] {
+        background: var(--drk-bg-color-c);
+        border-color: var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    /* control-popover */
+    div.control-popover > div {
+        background: var(--drk-bg-color-c);
+        border: 1px solid var(--drk-border-color);
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    div.control-popover.placement-bottom > div:before {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    div.control-popover.placement-bottom > div:after {
+        border-bottom-color: #010409;
+    }
+
+    div.control-popover .popover-head {
+        background: var(--drk-bg-color-b);
+        color: var(--drk-color);
+        border-top-right-radius: 6px;
+        border-top-left-radius: 6px;
+    }
+
+    div.control-popover .popover-head h3 {
+        font-weight: 600;
+    }
+
+    div.control-popover .popover-head p {
+        color: var(--drk-color-muted);
+    }
+
+    div.control-popover .popover-head .close {
+        color: #8b8b8b;
+    }
+
+    div.control-popover.placement-left .popover-head:before {
+        border-left-color: var(--drk-border-color);
+        right: -9px;
+    }
+
+    div.control-popover.placement-left .popover-head:after {
+        position: absolute;
+        content: '';
+        display: block;
+        width: 0;
+        height: 0;
+        border-top: 7.5px solid transparent;
+        border-bottom: 7.5px solid transparent;
+        border-left: 8px solid #f9f9f9;
+        right: -8px;
+        top: 7px;
+        border-left-color: var(--drk-bg-color-b);
+        z-index: 602;
+    }
+
+    div.control-popover.placement-bottom .popover-head:before {
+        border-bottom-color: var(--drk-bg-color-b);
+    }
+
+    div.control-popover.placement-bottom .popover-head:after {
+        content: '';
+        display: block;
+        width: 0;
+        height: 0;
+        border-left: 8.5px solid transparent;
+        border-right: 8.5px solid transparent;
+        border-bottom: 9px solid var(--drk-border-color);
+        left: 14px;
+        top: -10px;
+        position: absolute;
+    }
+
+    .inspector-fields th {
+        color: #c5c5c5;
+    }
+
+    .inspector-fields td,
+    .inspector-fields th {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .inspector-fields td {
+        border-left-color: var(--drk-border-color);
+        background: var(--drk-bg-color-c);
+    }
+
+    .inspector-fields td.text.active {
+        background: var(--drk-bg-color-c);
+    }
+
+    .inspector-fields input[type=text] {
+        background: var(--drk-bg-color-c);
+        color: var(--drk-color);
+    }
+
+    .inspector-fields td div.external-param-editor-container.editor-visible div.external-editor div.controls input {
+        background: var(--drk-bg-color-c);
+    }
+
+    .select2-dropdown.ocInspectorDropdown .select2-search {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    div.control-popover .select2-container--default .select2-selection {
+        background-color: var(--drk-bg-color-c);
+    }
+
+    div.control-popover.popover-danger .popover-head {
+        background-image: linear-gradient(rgb(248 81 73 / 15%), rgb(248 81 73 / 15%));
+    }
+
+    div.control-popover.popover-danger > div {
+        background-image: linear-gradient(rgb(248 81 73 / 15%), rgb(248 81 73 / 15%));
+        border-color: var(--drk-color-danger);
+    }
+
+    div.control-popover.popover-danger.placement-top .popover-head:before {
+        display: none;
+    }
+
+    div.control-popover.popover-danger.placement-top > div:after {
+        border-top-color: var(--drk-color-danger);
+    }
+
+    /* alert */
+    .sweet-alert {
+        border: solid 1px var(--drk-border-color);
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    /* Modals */
+    .modal-content {
+        background: var(--drk-bg-color-a);
+        color: var(--drk-color);
+        border: solid 1px var(--drk-border-color);
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    .modal-header {
+        color: #e0dfdf;
+    }
+
+    .list-preview {
+        background: var(--drk-bg-color-c);
+        border-color: var(--drk-border-color);
+    }
+
+    .control-simplelist {
+        background: var(--drk-bg-color-c);
+    }
+
+    div.popover-overlay {
+        background: rgb(0 0 0 / 50%);
+    }
+
+    /* Flash message */
+    .flash-message {
+        background: var(--drk-bg-color-a);
+        color: var(--drk-color);
+        border-width: 1px;
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    .flash-message.success {
+        background-image: linear-gradient(rgb(46 160 67 / 15%), rgb(46 160 67 / 15%));
+        border-color: rgb(46 160 67 / 40%);
+    }
+
+    .flash-message.info {
+        background-image: linear-gradient(rgb(56 139 253 / 15%), rgb(56 139 253 / 15%));
+        border-color: rgb(56 139 253 / 40%);
+    }
+
+    .flash-message.warning {
+        background-image: linear-gradient(rgb(187 128 9 / 15%), rgb(187 128 9 / 15%));
+        border-color: rgb(187 128 9 / 40%);
+    }
+
+    .flash-message.error {
+        background-image: linear-gradient(rgb(248 81 73 / 15%), rgb(248 81 73 / 15%));
+        border-color: rgb(248 81 73 / 40%);
+    }
+
+    /* Callout */
+
+    .callout.callout-success > .header {
+        background-image: linear-gradient(rgb(46 160 67 / 15%), rgb(46 160 67 / 15%));
+        border-color: rgb(46 160 67 / 40%);
+    }
+
+    .callout.callout-info > .header {
+        background-image: linear-gradient(rgb(56 139 253 / 15%), rgb(56 139 253 / 15%));
+        border-color: rgb(56 139 253 / 40%);
+    }
+
+    .callout.callout-warning > .header {
+        background-image: linear-gradient(rgb(187 128 9 / 15%), rgb(187 128 9 / 15%));
+    }
+
+    .callout.callout-danger > .header {
+        background-image: linear-gradient(rgb(248 81 73 / 15%), rgb(248 81 73 / 15%));
+        border-color: rgb(248 81 73 / 40%);
+    }
+
+    .callout .content {
+        background: var(--drk-bg-color-a);
+    }
+
+    .callout .content a {
+        color: #58a6ff;
+    }
+
+    .callout .content ::marker {
+        color: var(--drk-color);
+    }
+
+    .callout.callout-success > .content {
+        background-image: linear-gradient(rgb(46 160 67 / 15%), rgb(46 160 67 / 15%));
+        border-color: rgb(46 160 67 / 40%);
+    }
+
+    .callout.callout-info > .content {
+        background-image: linear-gradient(rgb(56 139 253 / 15%), rgb(56 139 253 / 15%));
+        border-color: rgb(56 139 253 / 40%);
+    }
+
+    .callout.callout-warning > .content {
+        border-color: rgb(187 128 9 / 40%);
+    }
+
+    .callout.callout-warning > .header+.content {
+        background-color: var(--drk-bg-color-a);
+    }
+
+    .callout.callout-danger > .content {
+        background-image: linear-gradient(rgb(248 81 73 / 15%), rgb(248 81 73 / 15%));
+        border-color: rgb(248 81 73 / 40%);
+    }
+
+    /* permission editor */
+    .permissioneditor table th {
+        color: var(--drk-color);
+        border-bottom: 1px solid var(--drk-border-color);
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .permissioneditor table td {
+        border-bottom: 1px solid var(--drk-bg-color-b);
+    }
+
+    .permissioneditor table tr:hover td {
+        background: var(--drk-bg-color-b);
+    }
+
+    .permissioneditor table td.permission-name {
+        color: #3fb950;
+    }
+
+    /* theme-selector-layout - /backend/cms/themes */
+    .theme-selector-layout .theme-thumbnail {
+        background: #10161e;
+    }
+
+    /* The default (no-preview) thumbnail is a light-grey PNG — invert just
+       that placeholder so it reads dark; real theme screenshots untouched. */
+    .theme-selector-layout .theme-thumbnail img[src*="default-theme-preview"] {
+        filter: invert(0.9);
+    }
+
+    .theme-selector-layout .layout-row.active .theme-thumbnail {
+        background: #081934;
+    }
+
+    .theme-selector-layout .layout-row.active .thumbnail-container:after {
+        border-left-color: #081934;
+    }
+
+    .theme-selector-layout .layout-row.links .theme-thumbnail {
+        border-bottom: 1px solid var(--drk-border-color);
+    }
+
+    .theme-selector-layout .create-new-theme,
+    .theme-selector-layout .find-more-themes {
+        background: var(--drk-bg-color-btn);
+        border: 1px solid var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    .theme-selector-layout .create-new-theme:hover,
+    .theme-selector-layout .find-more-themes:hover {
+        background: var(--drk-bg-color-c);
+        color: #fff;
+    }
+
+    .theme-selector-layout .theme-description h3 {
+        color: var(--drk-color);
+    }
+
+    .theme-selector-layout .theme-description p.description {
+        color: var(--drk-color);
+    }
+
+    .theme-selector-layout .layout-row.links .theme-description {
+        border-bottom: 1px solid var(--drk-border-color);
+    }
+
+    /* Tabs */
+    .control-tabs.primary-tabs {
+        > div > ul.nav-tabs > li a > span.title {
+            padding: 2px 25px 0px 25px;
+        }
+
+        > ul.nav-tabs,
+        > div > ul.nav-tabs,
+        > div > div > ul.nav-tabs {
+            &:before {
+                border-bottom: 2px solid #555;
+            }
+
+            /* Tab surfaces come from core's tokens, as in light mode: the active
+               tab takes the canvas colour and joins the panel below, inactive
+               tabs sit back on --wn-surface-overlay. */
+            li {
+                a > span.title {
+                    &:before,
+                    &:after {
+                        border: none;
+                    }
+                }
+
+                &.active a > span.title span {
+                    color: #fff;
+                }
+            }
+        }
+    }
+
+    /* Tab-content panel inherits a light gray-200 top border from core. */
+
+    .control-tabs > ul.nav-tabs > li.active a,
+    .control-tabs > div > ul.nav-tabs > li.active a,
+    .control-tabs > div > div > ul.nav-tabs > li.active a,
+    .control-tabs > ul.nav-tabs > li.active a:hover,
+    .control-tabs > div > ul.nav-tabs > li.active a:hover,
+    .control-tabs > div > div > ul.nav-tabs > li.active a:hover {
+        color: var(--drk-color-accent);
+    }
+
+    .control-tabs > div > ul.nav-tabs > li a {
+        color: #8194a5;
+    }
+
+    .control-tabs > div > ul.nav-tabs > li a:hover {
+        color: #b2bfca;
+    }
+
+    .layout-cell.w-300.form-sidebar.control-scrollpanel {
+        background-color: var(--drk-bg-color-c);
+        border-left: 1px solid var(--drk-border-color);
+    }
+
+    .control-tabs.content-tabs > .tab-content > .tab-pane div.list-header,
+    .control-tabs.content-tabs > .tab-content > .tab-pane div.padded-container,
+    .control-tabs.content-tabs > .tab-content > .tab-pane div.toolbar-widget {
+        background: #15232c;
+    }
+
+    .control-tabs.content-tabs > ul.nav-tabs li.active {
+        background: var(--drk-bg-color-c);
+    }
+
+    .control-tabs.content-tabs > ul.nav-tabs li:first-child {
+        border-left-color: var(--drk-border-color);
+    }
+
+    .control-tabs.content-tabs > ul.nav-tabs:before {
+        background: #565656;
+    }
+
+    .control-tabs > div > ul.nav-tabs > li a > span.title > span {
+        border-top: 2px solid #555;
+    }
+
+    .control-tabs > div > ul.nav-tabs > li a > span.title > span {
+        margin-top: -2px;
+    }
+
+    .control-tabs.secondary-tabs > div > ul.nav-tabs > li a > span.title > span {
+        border-top: 0;
+    }
+
+    /* End - Tabs */
+
+    /* control-table */
+
+    .control-table .toolbar {
+        background: var(--drk-bg-color-b);
+    }
+
+    .control-table.active .toolbar {
+        border-bottom-color: var(--drk-color-accent);
+    }
+
+    .control-table .toolbar a.btn {
+        border: 0;
+    }
+
+    .control-table table.headers th {
+        background: #0d1520;
+    }
+
+    .control-table.active table.headers:after {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .control-table td[data-column-type=string] input[type=text] {
+        background: var(--drk-bg-color-inset);
+    }
+
+    .control-table td[data-column-type=checkbox] div[data-checkbox-element] {
+        background-color: #3c3a3a;
+        border-color: var(--drk-border-color);
+    }
+
+    /* Table-widget cell dropdown (e.g. Builder's migration column-type
+       selector): core table.css paints the list white with #555 text on the
+       non-focused items. */
+    .table-control-dropdown-list {
+        background: var(--drk-bg-color-b);
+        border-color: var(--drk-border-color);
+    }
+
+    .table-control-dropdown-list li {
+        color: var(--drk-color);
+    }
+
+    .table-control-dropdown-list li:focus,
+    .table-control-dropdown-list li:hover {
+        background: var(--drk-bg-color-selection);
+        color: #fff;
+    }
+
+    /* Active table cell (e.g. an open dropdown cell) renders a white content
+       container while being edited. */
+    .control-table table.data td.active .content-container {
+        background: var(--drk-bg-color-inset);
+    }
+
+    /* eventlogs */
+    .plugin-exception-beautifier .beautifier-message-container {
+        background: var(--drk-bg-color-c);
+    }
+
+    .plugin-exception-beautifier .beautifier-formatted-content,
+    .plugin-exception-beautifier .beautifier-raw-content {
+        background: var(--drk-bg-color-c);
+    }
+
+    .plugin-exception-beautifier .beautifier-class {
+        color: #7d8f5a;
+    }
+
+    .plugin-exception-beautifier .beautifier-stacktrace-line:nth-child(odd) {
+        background-color: var(--drk-bg-color-b);
+    }
+
+    .plugin-exception-beautifier .beautifier-stacktrace-line:nth-child(even) {
+        background-color: var(--drk-bg-color-a);
+    }
+
+    .plugin-exception-beautifier .beautifier-stacktrace-line-number {
+        color: var(--drk-color);
+    }
+
+    .plugin-exception-beautifier .beautifier-file {
+        color: var(--drk-color-accent);
+    }
+
+    .plugin-exception-beautifier .beautifier-line-number {
+        color: red;
+    }
+
+    /* Event-log preview: the #winter-log-viewer component ships a hardcoded
+       light theme via an inline <style> in core's _field_details.php partial.
+       Darken the panel, trace frames, code snippets and syntax highlighting.
+       (.dark #winter-log-viewer... outranks core's id-only inline rules.) */
+    #winter-log-viewer {
+        background: var(--drk-bg-color-a);
+    }
+
+    #winter-log-viewer .btn.btn-secondary[disabled] {
+        color: var(--drk-color);
+    }
+
+    #winter-log-viewer .trace {
+        border-color: var(--drk-border-color);
+    }
+
+    #winter-log-viewer .trace-frame {
+        background: var(--drk-bg-color-b);
+    }
+
+    #winter-log-viewer .trace-frame:not(:last-child) {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    #winter-log-viewer .snippet-preview-container,
+    #winter-log-viewer .snippet-preview div.preview-line {
+        background: var(--drk-bg-color-inset);
+    }
+
+    #winter-log-viewer .snippet-preview div.preview-line.highlight {
+        background: var(--drk-bg-color-selection);
+    }
+
+    /* Code-snippet syntax highlighting recoloured for a dark background. */
+    #winter-log-viewer .snippet-preview span.bracket { color: #c9d1d9; }
+    #winter-log-viewer .snippet-preview span.variable { color: #ff7b52; }
+    #winter-log-viewer .snippet-preview span.control { color: #c586c0; }
+    #winter-log-viewer .snippet-preview span.string { color: #98c379; }
+    #winter-log-viewer .snippet-preview span.number { color: #569cd6; }
+    #winter-log-viewer .snippet-preview span.html { color: #dcdcaa; }
+    #winter-log-viewer .snippet-preview span.bool { color: #f97583; }
+    #winter-log-viewer .snippet-preview span.comment { color: #7d8f5a; }
+
+    /* Import/Export */
+    .import-behavior .import-file-columns,
+    .import-behavior .import-db-columns {
+        background: var(--drk-bg-color-c);
+    }
+
+    .import-behavior ul li.dragged,
+    .import-behavior .import-file-columns > ul > li,
+    .import-behavior .import-db-columns > ul > li {
+        background: var(--drk-bg-color-a);
+        border-color: var(--drk-border-color);
+    }
+
+    .field-fileupload.style-file-single .upload-button:hover {
+        color: var(--drk-color);
+    }
+
+    .export-behavior .export-columns {
+        background: #010409;
+        border: solid 1px var(--drk-border-color);
+    }
+
+    .import-behavior .import-file-columns > ul div.import-column-name a.column-label {
+        color: var(--drk-color);
+    }
+
+    .import-behavior .import-column-bindings > ul {
+        background: var(--drk-bg-color-c);
+    }
+
+    .import-behavior .import-column-bindings > ul:after {
+        border-left-color: var(--drk-bg-color-a);
+    }
+
+    .import-behavior .import-column-bindings > ul:before {
+        color: var(--drk-color-muted);
+    }
+
+    .import-behavior .import-column-bindings > ul > li:not(.dragged) {
+        background: var(--drk-bg-color-b);
+    }
+
+    .import-behavior .import-file-columns > ul div.import-column-name a.column-ignore-button {
+        background: var(--drk-border-color);
+    }
+
+    .import-behavior .import-column-bindings > ul > li:hover .column-icon {
+        color: var(--drk-color);
+    }
+
+    /* Winter.Notes */
+    .field-notes .field-notes-list {
+        background-color: var(--drk-bg-color-b);
+    }
+
+    .field-notes .field-notes-form {
+        background-color: var(--drk-bg-color-a);
+    }
+
+    .field-notes .field-notes-list > ul .checked {
+        background-color: var(--drk-bg-color-c);
+        color: var(--drk-color);
+    }
+
+    .field-notes .toolbar .btn-icon {
+        background: var(--drk-bg-color-btn);
+        border-color: var(--drk-border-color);
+    }
+
+    .field-notes .toolbar .btn-icon:hover {
+        background: var(--drk-bg-color-selection);
+    }
+
+    .field-notes .toolbar [class*=" oc-icon-"]:before {
+        color: var(--drk-color);
+    }
+
+    .field-notes .field-notes-list > ul > li a {
+        color: var(--drk-color);
+    }
+
+    .field-notes .field-notes-list > ul > li div h4 span {
+        color: #777;
+    }
+
+    .field-notes .field-notes-list > ul > li a h3 {
+        font-weight: 600;
+    }
+
+    .field-notes .field-notes-list > ul > li {
+        border-color: var(--drk-border-color);
+    }
+
+    /* Widget Winter.User Statistics */
+    .user-statistics-widget {
+        background: #000;
+    }
+
+    .table-user-statistics {
+        margin-top: 20px;
+    }
+
+    .users-statistics-item-total,
+    .users-statistics-item-activated,
+    .users-statistics-item-banned {
+        background: inherit;
+    }
+
+    .users-statistics-item-total {
+        color: var(--drk-color)
+    }
+
+    .users-statistics-item-activated {
+        color: var(--drk-color-success)
+    }
+
+    .users-statistics-item-banned {
+        color: var(--drk-color-danger)
+    }
+
+    .table-user-statistics td:not(:first-child) {
+        color: var(--drk-color)
+    }
+
+    /* Winter.Builder */
+
+    #layout-side-panel div.control-toolbar input.form-control,
+    .compact-toolbar div.control-toolbar input.form-control {
+        -webkit-box-shadow: inset 0 1px 0 var(--drk-border-color);
+        box-shadow: inset 0 1px 0 var(--drk-border-color);
+    }
+
+    #layout-side-panel .sidepanel-content-header {
+        background: var(--drk-accent-bar);
+        color: var(--drk-color);
+    }
+
+    #layout-side-panel .sidepanel-content-header:after {
+        border-top-color: var(--drk-accent-bar);
+    }
+
+    #layout-side-panel.layout-cell.w-350 {
+        background: var(--drk-bg-color-c);
+    }
+
+    .inspector-header {
+        background: var(--drk-bg-color-b);
+        color: var(--drk-color);
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .inspector-header h3 {
+        font-weight: 600;
+    }
+
+    .inspector-header span:hover,
+    .inspector-header a:hover {
+        color: var(--drk-color);
+    }
+
+    .inspector-header span,
+    .inspector-header a {
+        color: var(--drk-color);
+    }
+
+    .inspector-fields {
+        background: var(--drk-bg-color-c);
+    }
+
+    .inspector-fields tr.group th {
+        background: var(--drk-bg-color-b);
+    }
+
+    .inspector-fields th > div a.expandControl span:after {
+        color: var(--drk-color);
+    }
+
+    .inspector-fields td.trigger-cell a.trigger {
+        color: #707070;
+    }
+
+    .inspector-fields .select2-container--default .select2-selection {
+        background-color: var(--drk-bg-color-c);
+    }
+
+    .inspector-fields tr.invalid th {
+        color: var(--drk-color-danger) !important;
+    }
+
+    #builder-master-tabs .control-tabs > div > ul.nav-tabs > li a > span.title > span {
+        border-top: 0;
+    }
+
+    /* Winter.Docs */
+    #docs-content h1,
+    #docs-content h2 {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    #docs-content table tr {
+        background-color: var(--drk-bg-color-b);
+    }
+
+    #docs-content table tr:nth-child(2n) {
+        background-color: var(--drk-bg-color-c);
+    }
+
+    #docs-content table th,
+    #docs-content table td {
+        border-color: var(--drk-border-color);
+    }
+
+    #docs-content blockquote {
+        background: var(--drk-bg-color-b);
+        border-color: var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    #docs-content code {
+        display: inline-block;
+        padding: 0.2em 0.4em;
+        margin: 0;
+        font-size: 85%;
+        background: rgb(110 118 129 / 40%);
+        border-radius: 6px;
+        color: #c9d1d9;
+        border: 0;
+    }
+
+    #docs-content pre code {
+        background: #2c2f38;
+    }
+
+    /* Date and time pickers: their selected/today states use the brand palette,
+       which is tuned for light surfaces. Today was navy on a dark cell, the
+       selected date white on brand green (~2:1), the clock's selected hour a pale
+       bubble behind light numerals, and its header digits navy. */
+    .pika-single .is-selected .pika-button,
+    .pika-single .is-selected .pika-button:hover {
+        background-color: var(--drk-color-accent) !important;
+        color: var(--drk-bg-color-a) !important;
+        box-shadow: none !important;
+    }
+
+    .pika-single .is-today .pika-button {
+        color: var(--drk-color-accent) !important;
+        font-weight: bold;
+    }
+
+    .pika-single .pika-prev,
+    .pika-single .pika-next {
+        filter: invert(1);
+        opacity: .7;
+    }
+
+    .clockpicker-popover .clockpicker-canvas-bg {
+        fill: var(--drk-bg-color-selection);
+    }
+
+    .clockpicker-popover .clockpicker-canvas-fg,
+    .clockpicker-popover .clockpicker-canvas-bearing {
+        fill: var(--drk-color-accent);
+    }
+
+    .clockpicker-popover .clockpicker-canvas line {
+        stroke: var(--drk-color-accent);
+    }
+
+    .clockpicker-popover .popover-title .text-primary {
+        color: var(--drk-color-accent);
+    }
+
+    /* Icon picker modal: ships its own light palette (white panels and tiles),
+       but inherits dark-mode text, so labels were light grey on white. Its
+       styles are Vue-scoped and injected after this file with equal specificity,
+       so each rule is anchored on the open modal (.aim-modal.aim-open) to win. */
+    .aim-modal.aim-open .aim-modal--content {
+        background-color: var(--drk-bg-color-a);
+        color: var(--drk-color);
+    }
+
+    .aim-modal.aim-open .aim-modal--header,
+    .aim-modal.aim-open .aim-modal--footer {
+        background-color: var(--drk-bg-color-b);
+        color: var(--drk-color);
+    }
+
+    .aim-modal.aim-open .aim-modal--header-logo-title {
+        color: var(--drk-color);
+    }
+
+    .aim-modal.aim-open .aim-modal--sidebar {
+        background-color: transparent;
+    }
+
+    .aim-modal.aim-open .aim-modal--sidebar-tab-item {
+        color: var(--drk-color-muted);
+    }
+
+    .aim-modal.aim-open .aim-modal--sidebar-tab-item.aesthetic-active {
+        background-color: var(--drk-bg-color-b);
+        color: var(--drk-color);
+    }
+
+    .aim-modal.aim-open .aim-sidebar-preview {
+        background-color: var(--drk-bg-color-b);
+        border-color: var(--drk-border-color);
+    }
+
+    .aim-modal.aim-open .aim-icon-item {
+        background-color: var(--drk-bg-color-b);
+        color: var(--drk-color);
+    }
+
+    .aim-modal.aim-open .aim-icon-item:hover {
+        background-color: var(--drk-bg-color-hover);
+    }
+
+    .aim-modal.aim-open .aim-icon-item.aesthetic-selected {
+        background-color: var(--drk-bg-color-selection);
+    }
+
+    .aim-modal.aim-open .aim-icon-item-name {
+        color: var(--drk-color-muted);
+    }
+
+    .aim-modal.aim-open .aim-modal--icon-search input {
+        background-color: var(--drk-bg-color-inset);
+        border: 1px solid var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    .aim-modal.aim-open .aim-modal--footer .btn-secondary {
+        background-color: var(--drk-bg-color-btn);
+        border-color: var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    /* The switch knob stays light in both modes, but core paints it with
+       --wn-surface-hover, which is dark here. */
+    label.custom-switch > .slide-button {
+        background-color: #f0f5f8;
+    }
+}
+
+/* Jodit's colours, which it declares on :root. html.dark outranks :root
+   whichever stylesheet loads last. Popups are attached to <body>, so they
+   pick these up too. */
+html.dark {
+    --jd-color-white: var(--drk-bg-color-c);
+    --jd-color-background-default: var(--drk-bg-color-c);
+    --jd-color-panel: var(--drk-bg-color-c);
+    --jd-color-background-light-gray: var(--drk-bg-color-b);
+    --jd-color-background-gray: var(--drk-bg-color-btn);
+    --jd-color-background-gray-hover: var(--drk-bg-color-hover);
+    --jd-color-dark: var(--drk-color);
+    --jd-color-text: var(--drk-color);
+    --jd-color-text-icons: var(--drk-color);
+    --jd-color-icon: var(--drk-color);
+    --jd-color-gray: var(--drk-border-color);
+    --jd-color-border: var(--drk-border-color);
+    --jd-color-gray-dark: var(--drk-color-muted);
+    --jd-color-label: var(--drk-color-muted);
+    --jd-color-placeholder: var(--drk-color-muted);
+    --jd-color-button-background-hover: var(--drk-bg-color-btn);
+    --jd-color-background-button-hover: var(--drk-bg-color-btn);
+    --jd-color-button-background-hover-opacity40: rgba(255, 255, 255, .06);
+    --jd-color-button-background-hover-opacity60: rgba(255, 255, 255, .1);
+    --jd-color-background-selection: var(--drk-bg-color-selection);
+    --jd-color-text-selection: #fff;
+    --jd-popup-box-shadow: var(--drk-box-shadow);
+}

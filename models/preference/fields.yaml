@@ -1,0 +1,32 @@
+tabs:
+    fields:
+        dark_mode:
+            label: 'mercator.backendskin::lang.preferences.dark_mode.label'
+            type: dropdown
+            tab: 'mercator.backendskin::lang.preferences.appearance'
+            default: light
+            permissions: mercator.backendskin.manage_own_appearance.dark_mode
+            options:
+                auto: 'mercator.backendskin::lang.preferences.dark_mode.auto'
+                light: 'mercator.backendskin::lang.preferences.dark_mode.light'
+                dark: 'mercator.backendskin::lang.preferences.dark_mode.dark'
+        menu_location:
+            label: mercator.backendskin::lang.branding.menu_location.label
+            tab: 'mercator.backendskin::lang.preferences.appearance'
+            type: balloon-selector
+            span: left
+            permissions: mercator.backendskin.manage_own_appearance.menu_location
+            options:
+                top: mercator.backendskin::lang.branding.menu_location.top
+                side: mercator.backendskin::lang.branding.menu_location.side
+        icon_location:
+            label: mercator.backendskin::lang.branding.menu_icons.label
+            tab: 'mercator.backendskin::lang.preferences.appearance'
+            type: balloon-selector
+            span: left
+            permissions: mercator.backendskin.manage_own_appearance.item_location
+            options:
+                tile: mercator.backendskin::lang.branding.menu_icons.tile
+                inline: mercator.backendskin::lang.branding.menu_icons.inline
+                hidden: mercator.backendskin::lang.branding.menu_icons.hidden
+                only: mercator.backendskin::lang.branding.menu_icons.only

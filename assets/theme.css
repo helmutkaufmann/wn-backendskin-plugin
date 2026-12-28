@@ -1,0 +1,142 @@
+/* Mercator backend theme, after the colours and shapes of the Winter UI kit v5.
+   Layered over the base skin's compiled CSS; no build step. */
+
+@import url('fonts/fonts.css');
+
+:root {
+    --primary: #184962 !important; --primary-dark: #133a4e !important; --primary-darker: #0e2c3b !important; --primary-darkest: #0a1d27 !important;
+    --primary-light: #466d81 !important; --primary-lighter: #a3b6c0 !important; --primary-lightest: #e8edef !important;
+    --secondary: #2da7c7 !important; --secondary-dark: #24869f !important; --secondary-darker: #1b6477 !important; --secondary-darkest: #124350 !important;
+    --secondary-light: #57b9d2 !important; --secondary-lighter: #abdce9 !important; --secondary-lightest: #eaf6f9 !important;
+
+    --mb-bg: #f7fafb; --mb-surface: #ffffff; --mb-line: #e3e9ef; --mb-line-strong: #d2dbe3;
+    --mb-text: #0e1a28; --mb-muted: #60788c; --mb-link: #1b6477; --mb-wash: #eaf6f9; --mb-accent: #57b9d2;
+    --mb-radius: 8px;
+    --mb-font: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mb-head: 'Mulish', var(--mb-font);
+}
+html.dark {
+    --mb-bg: #0b1220; --mb-surface: #111c2b; --mb-line: #233246; --mb-line-strong: #314457;
+    --mb-text: #e1e8ee; --mb-muted: #91a6b8; --mb-link: #81cadd; --mb-wash: #12303c;
+}
+
+body, .tooltip, .popover, .dropdown-menu, input, select, textarea, button { font-family: var(--mb-font); }
+body { color: var(--mb-text); }
+h1, h2, h3, h4, .modal-title, .breadcrumb, .control-breadcrumb { font-family: var(--mb-head); letter-spacing: -.01em; }
+#layout-body, .layout-body, body.outer { background-color: var(--mb-bg); }
+a:not(.btn) { text-underline-offset: 2px; }
+
+/* Buttons */
+.btn { border-radius: var(--mb-radius) !important; font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.06); text-shadow: none; }
+.btn-primary { background: linear-gradient(180deg, #2da7c7, #24869f) !important; border-color: #24869f !important; color: #fff !important; }
+.btn-primary:hover { background: #1b6477 !important; }
+.btn-success { background: #569e41 !important; border-color: #569e41 !important; }
+.btn-danger { background: #ab4a21 !important; border-color: #ab4a21 !important; color: #fff !important; }
+.btn-warning { background: #cf9d33 !important; border-color: #cf9d33 !important; color: #291f0a !important; }
+.btn-default, .btn-secondary { background: var(--mb-surface) !important; border: 1px solid var(--mb-line-strong) !important; color: var(--mb-text) !important; }
+.btn-default:hover, .btn-secondary:hover { border-color: var(--mb-accent) !important; background: var(--mb-wash) !important; }
+.btn-group > .btn:not(:first-child):not(:last-child) { border-radius: 0 !important; }
+.btn-group > .btn:first-child:not(:last-child) { border-radius: var(--mb-radius) 0 0 var(--mb-radius) !important; }
+.btn-group > .btn:last-child:not(:first-child) { border-radius: 0 var(--mb-radius) var(--mb-radius) 0 !important; }
+
+/* Fields */
+.form-group > label, .form-group legend { font-size: 12px; font-weight: 650; color: var(--mb-text); }
+.form-group .help-block { color: var(--mb-muted); }
+.form-control, .custom-select, .select2-container .select2-selection, .field-datepicker input {
+    border: 1px solid var(--mb-line-strong) !important; border-radius: var(--mb-radius) !important;
+    background-color: var(--mb-surface) !important; color: var(--mb-text) !important; box-shadow: none !important; font-size: 13.5px;
+}
+.form-control:focus, .select2-container--focus .select2-selection, .select2-container--open .select2-selection {
+    border-color: var(--mb-accent) !important; box-shadow: 0 0 0 3px rgba(87,185,210,.3) !important; outline: none;
+}
+.input-group .form-control:not(:last-child) { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.input-group .form-control:not(:first-child) { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+@media (pointer: coarse) { .form-control { font-size: 16px; } }
+.custom-switch .slide-button { background: #2da7c7 !important; }
+.custom-switch .slide-button, .custom-switch > span { border-radius: 999px !important; }
+input:not(:checked) ~ a.slide-button { background: #fff !important; }
+.control-balloon-selector > ul > li { border-radius: var(--mb-radius); }
+.control-balloon-selector > ul > li.active { background: #2da7c7; color: #fff; }
+input[type=checkbox], input[type=radio] { accent-color: #2da7c7; }
+.section-field > h4, .section-field h4 { font-weight: 800; color: var(--mb-text); }
+
+/* Tabs: the open tab wears a rounded cap on its top edge; the others are quiet text */
+.control-tabs.primary-tabs ul.nav-tabs::before, .control-tabs.master-tabs ul.nav-tabs::before { border-bottom: 1px solid var(--mb-line) !important; }
+.control-tabs.primary-tabs ul.nav-tabs > li a > span.title::before, .control-tabs.primary-tabs ul.nav-tabs > li a > span.title::after,
+.control-tabs.primary-tabs ul.nav-tabs > li a::before { display: none !important; }
+.control-tabs.primary-tabs ul.nav-tabs > li, .control-tabs.primary-tabs ul.nav-tabs > li a { margin: 0 !important; }
+.control-tabs.primary-tabs ul.nav-tabs > li { margin-right: 4px !important; }
+.control-tabs.primary-tabs ul.nav-tabs > li a { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.control-tabs.primary-tabs ul.nav-tabs > li a > span.title, .control-tabs.primary-tabs ul.nav-tabs > li a > span.title span {
+    background: transparent !important; border: 0 !important; color: var(--mb-muted) !important; margin: 0 !important; height: auto !important; top: 0 !important;
+}
+.control-tabs.primary-tabs ul.nav-tabs > li a > span.title { display: block; padding: 8px 14px !important; border-radius: 9px 9px 0 0; position: relative; z-index: 12; }
+.control-tabs.primary-tabs ul.nav-tabs > li a:hover > span.title { background: var(--mb-wash) !important; }
+.control-tabs.primary-tabs ul.nav-tabs > li.active a > span.title { background: var(--mb-surface) !important; box-shadow: inset 0 3px 0 var(--mb-accent); }
+.control-tabs.primary-tabs ul.nav-tabs > li.active a > span.title, .control-tabs.primary-tabs ul.nav-tabs > li.active a > span.title span { color: var(--mb-link) !important; font-weight: 700; }
+.control-tabs.secondary-tabs ul.nav-tabs > li.active > a { color: var(--mb-link) !important; box-shadow: inset 0 -2px 0 var(--mb-accent); }
+
+/* Lists */
+.control-list table.table.data thead th, .control-list table.table.data thead td {
+    background: var(--mb-bg) !important; color: var(--mb-muted) !important; font-weight: 700; border-color: var(--mb-line) !important;
+}
+.control-list table.table.data tbody td { background: var(--mb-surface); border-color: var(--mb-line) !important; font-variant-numeric: tabular-nums; }
+.control-list table.table.data tbody tr:hover td { background: var(--mb-wash) !important; }
+.control-list table.table.data tbody tr.active td { background: var(--mb-wash); box-shadow: none; }
+.control-list table.table.data tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--mb-accent); }
+.control-filter { background: var(--mb-surface) !important; border-bottom: 1px solid var(--mb-line); color: var(--mb-muted); }
+.pagination > li > a, .pagination > li > span, .control-pagination a { border-radius: var(--mb-radius); }
+
+/* Popups, messages, menus */
+.modal-content { border: 1px solid var(--mb-line); border-radius: 14px; overflow: hidden; background: var(--mb-surface); box-shadow: 0 20px 50px rgba(5,15,20,.3); }
+.modal-backdrop.in { background: #050f14; opacity: .55; }
+.dropdown-menu, .select2-dropdown { border: 1px solid var(--mb-line) !important; border-radius: var(--mb-radius) !important; box-shadow: 0 10px 30px rgba(5,15,20,.15) !important; }
+body > p.flash-message { border-radius: 10px; font-weight: 600; }
+body > p.flash-message.success { background: #417631; }
+body > p.flash-message.error { background: #ab4a21; }
+body > p.flash-message.warning { background: #cf9d33; color: #291f0a; }
+body > p.flash-message.info { background: #1b6477; }
+.callout { border-radius: var(--mb-radius); }
+
+/* Repeaters and blocks */
+.field-repeater .field-repeater-item { border: 1px solid var(--mb-line-strong); border-radius: var(--mb-radius); background: var(--mb-surface); margin-bottom: 10px; }
+.field-repeater .field-repeater-add-item > a { border: 1px dashed var(--mb-line-strong); border-radius: var(--mb-radius); color: var(--mb-muted); }
+.field-repeater .field-repeater-add-item > a:hover { border-color: var(--mb-accent); background: var(--mb-wash); color: var(--mb-link); }
+
+.report-widget, .control-scoreboard .scoreboard-item { border-radius: 12px; }
+
+/* Page and record editors with the dark header: a lifted indigo surface */
+.fancy-layout .tabs-container, .control-tabs.fancy-layout > div > .tabs-container, .control-tabs.fancy-layout .nav-tabs-container { background: #0e2c3b !important; }
+.fancy-layout .form-tabless-fields { background: linear-gradient(180deg, #184962, #133a4e) !important; border-top: 1px solid #466d81; }
+.fancy-layout .form-tabless-fields .form-control { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.22) !important; color: #fff !important; }
+.fancy-layout .form-tabless-fields label { color: #d5edf4 !important; }
+.fancy-layout .form-tabless-fields .btn-default { background: rgba(255,255,255,.1) !important; border-color: rgba(255,255,255,.3) !important; color: #fff !important; }
+/* the first tab strip inside the header sits on the same indigo */
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs { background: #133a4e !important; }
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs::before { border: 0 !important; }
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs > li a > span.title,
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs > li a > span.title span { color: #abdce9 !important; }
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs > li a:hover > span.title { background: rgba(255,255,255,.08) !important; }
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs > li.active a > span.title { background: var(--mb-bg) !important; }
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs > li.active a > span.title,
+.fancy-layout .control-tabs.primary-tabs.master-area ul.nav-tabs > li.active a > span.title span { color: var(--mb-link) !important; }
+
+/* The base skin forces the slanted tab edges with !important; this outranks it */
+html body .control-tabs.control-tabs.primary-tabs.primary-tabs ul.nav-tabs.nav-tabs > li a > span.title.title::before,
+html body .control-tabs.control-tabs.primary-tabs.primary-tabs ul.nav-tabs.nav-tabs > li a > span.title.title::after { display: none !important; }
+
+/* Block fields follow the surface colour, also in dark mode */
+html.dark .form-group.widget-field.secondary-tab, html.dark .field-repeater .field-repeater-item.field-block-item { background: var(--mb-surface) !important; border-color: var(--mb-line) !important; }
+html.dark li.field-repeater-item.field-block-item.field-block-item { background: var(--mb-surface) !important; border-color: var(--mb-line) !important; }
+html.dark .field-block-item label { color: var(--mb-text) !important; }
+
+/* Open documents: raised chips with the cap, on a recessed rail */
+html body.fancy-layout .master-tabs.control-tabs.master-tabs > div > div.tabs-container, html body .control-tabs.master-tabs > div > div.tabs-container { background: #0e2c3b !important; }
+html body .control-tabs.control-tabs.master-tabs.master-tabs ul.nav-tabs.nav-tabs > li a > span.title.title::before,
+html body .control-tabs.control-tabs.master-tabs.master-tabs ul.nav-tabs.nav-tabs > li a > span.title.title::after { display: none !important; }
+html body .control-tabs.control-tabs.master-tabs.master-tabs ul.nav-tabs.nav-tabs > li a > span.title.title { background: rgba(255,255,255,.08) !important; color: #abdce9 !important; border-radius: 9px 9px 0 0; border: 0 !important; }
+html body .control-tabs.control-tabs.master-tabs.master-tabs ul.nav-tabs.nav-tabs > li.active a > span.title.title { background: #184962 !important; color: #fff !important; box-shadow: inset 0 3px 0 var(--mb-accent); }
+html body .control-tabs.master-tabs ul.nav-tabs > li a > span.title span { background: transparent !important; color: inherit !important; border: 0 !important; }
+
+/* The type label above a block */
+html.dark .field-block-item .repeater-item-title.repeater-item-handle { background: var(--mb-surface) !important; border-color: var(--mb-line) !important; color: var(--mb-muted) !important; }
