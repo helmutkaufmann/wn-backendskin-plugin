@@ -261,9 +261,10 @@ html body:not(#_) .control-tabs.master-tabs::before, html body:not(#_) .control-
 /* Winter always shows both arrows, only paler when there is nothing to scroll to */
 html body:not(#_) .control-tabs.master-tabs:not(.scroll-before)::before, html body:not(#_) .control-tabs.master-tabs:not(.scroll-after)::after { display: none !important; }
 
-/* keyboard focus on a tab: a soft ring inside the tab instead of a hard black frame */
+/* keyboard focus on a tab: a tint inside the tab instead of a hard black frame. No ring: browsers also
+   count shortcuts such as a screenshot as keyboard use, so it would show up on clicked tabs too. */
 html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus { outline: none !important; }
-html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible { border-radius: 8px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mb-accent) 45%, transparent) !important; }
+html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible { border-radius: 8px 8px 0 0; background: color-mix(in srgb, var(--mb-accent) 12%, var(--mb-raised)) !important; }
 html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible > span.title, html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible > span.title::before, html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible > span.title::after { box-shadow: none !important; }
 
 /* Editor tabs added by a plugin without Winter's "padded-pane": ordinary fields must not touch the edges.
