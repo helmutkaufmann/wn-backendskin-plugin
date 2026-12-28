@@ -674,3 +674,62 @@ html body:not(#_) :is(.field-richeditor, .field-codeeditor, .field-markdownedito
 /* popups sit on the raised colour in dark mode, like menus */
 html.dark body:not(#_) .modal-content { background: var(--mb-raised) !important; }
 html.dark body:not(#_) .modal-content { --mb-line: var(--mb-line-strong); }
+
+/* ---------- Tables: a framed card with single thin lines ---------- */
+html body:not(#_) .control-list:has(> table.data) { border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-bg); box-shadow: var(--mb-shadow); }
+html body:not(#_) .control-list:not(.list-scrollable):has(> table.data) { overflow-x: auto; }
+html body:not(#_) .list-widget.list-flush { padding: 0 18px; }
+/* inside a dashboard card or the media library the surrounding box is the frame */
+html body:not(#_) :is(.report-widget, div[data-control="media-manager"]) .control-list:has(> table.data) { border: 0; border-radius: 0; box-shadow: none; }
+
+html body:not(#_) .control-list table.table.data { margin: 0; border: 0 !important; }
+html body:not(#_) .control-list table.table.data > thead > tr > th { border-top: 0 !important; border-bottom: 1px solid var(--mb-line) !important; vertical-align: middle; }
+html body:not(#_) .control-list table.table.data > tbody > tr > td { border-top: 0 !important; border-bottom: 1px solid var(--mb-line) !important; }
+html body:not(#_) .control-list table.table.data:not(:has(> tfoot)) > tbody > tr:last-child > td { border-bottom: 0 !important; }
+html body:not(#_) .control-list table.table.data > tfoot > tr:last-child > td { border-bottom: 0 !important; }
+
+/* headers start exactly above their column */
+html body:not(#_) .control-list table.table.data > thead > tr > th:first-child:not(.list-checkbox) { padding-left: 7px; }
+html body:not(#_) .control-list table.table.data > thead > tr > th.list-checkbox { padding: 12px 3px 12px 17px; }
+/* the name of the record stands out */
+html body:not(#_) .control-list table.table.data > tbody > tr > td:is(.list-cell-index-1, :first-child:not(.list-checkbox):not([colspan])) { color: var(--mb-text); font-weight: 500; }
+html body:not(#_) .control-list .list-footer { padding: 10px 14px; border-top: 1px solid var(--mb-line); background: var(--mb-surface); }
+html body:not(#_) :is(h2, h3, h4):has(+ .control-list) { margin-bottom: 12px; }
+
+/* ---------- Time picker ---------- */
+html body:not(#_) .clockpicker-popover { margin-top: 4px; padding: 0; overflow: hidden; border: 1px solid var(--mb-line-strong); border-radius: 12px; background: var(--mb-raised) !important; box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12); }
+html body:not(#_) .clockpicker-popover .popover-title { padding: 10px 14px; border-bottom: 1px solid var(--mb-line); border-radius: 0; background: transparent !important; color: var(--mb-muted); font-weight: 600; }
+html body:not(#_) .clockpicker-popover .popover-title .text-primary { color: var(--mb-accent-text) !important; }
+html body:not(#_) .clockpicker-popover .popover-content { background: transparent !important; }
+html body:not(#_) .clockpicker-popover .clockpicker-plate { border: 0; background: var(--mb-sunken) !important; }
+html body:not(#_) .clockpicker-popover .clockpicker-tick { color: var(--mb-text); }
+
+/* ---------- Colour field: swatch and value form one field ---------- */
+html body:not(#_) .field-colorpicker [data-color-preview] { height: auto; border: 1px solid var(--mb-line-strong); border-right: 0; border-radius: 8px 0 0 8px; box-shadow: none; }
+html body:not(#_) .field-colorpicker [data-color-value] { border-radius: 0 8px 8px 0 !important; }
+
+/* ---------- Editable tables in forms ---------- */
+html body:not(#_) .control-table .table-container { overflow: hidden; border: 1px solid var(--mb-line-strong) !important; border-radius: 10px; background: var(--mb-bg); }
+html body:not(#_) .control-table .toolbar { border-bottom: 1px solid var(--mb-line) !important; background: var(--mb-bg) !important; }
+html body:not(#_) .control-table .toolbar a.btn { color: var(--mb-muted) !important; }
+html body:not(#_) .control-table .toolbar a.btn:hover { color: var(--mb-text) !important; }
+html body:not(#_) .control-table table.headers { border: 0; }
+html body:not(#_) .control-table table.headers th { padding: 8px 12px; border-color: var(--mb-line) !important; border-right: 0; background: var(--mb-surface) !important; color: var(--mb-muted) !important; font-size: 12.5px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+html body:not(#_) .control-table table.data td:not(.active) { border-color: var(--mb-line) !important; border-left: 0 !important; border-right: 0 !important; background: var(--mb-bg) !important; color: var(--mb-text); }
+html body:not(#_) .control-table table.data tr:nth-child(even) td:not(.active) { background: color-mix(in srgb, var(--mb-muted) 6%, var(--mb-bg)) !important; }
+html body:not(#_) .control-table table.data td .content-container { padding: 7px 4px; }
+
+/* ---------- Tags ---------- */
+html body:not(#_) .select2-container .select2-selection--multiple .select2-selection__choice { margin: 4px 0 0 5px; padding: 3px 9px; border: 0 !important; border-radius: 999px; background: color-mix(in srgb, var(--mb-accent-text) var(--mb-tint), var(--mb-bg)) !important; color: var(--mb-accent-text) !important; font-size: 12.5px; font-weight: 500; line-height: 18px; box-shadow: none; }
+html body:not(#_) .select2-container .select2-selection--multiple .select2-selection__choice__remove { color: inherit !important; opacity: .7; }
+
+/* ---------- Page-level tabs above a list ---------- */
+html body:not(#_) .control-tabs.content-tabs > ul.nav-tabs, html body:not(#_) .control-tabs.content-tabs > div > ul.nav-tabs { padding: 0 8px; background: transparent !important; border: 0 !important; box-shadow: inset 0 -1px 0 var(--mb-line); }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs::before { display: none !important; }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li { margin: 0 2px 0 0; border: 0 !important; background: transparent !important; }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li > a { position: relative; padding: 11px 12px !important; border: 0 !important; background: transparent !important; color: var(--mb-muted) !important; font-size: 13.5px; font-weight: 500; line-height: 20px; text-transform: none; }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li > a:hover { color: var(--mb-text) !important; }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a { color: var(--mb-accent-text) !important; font-weight: 600; }
+html body:not(#_) .control-tabs.content-tabs ul.nav-tabs > li.active > a::after { content: "" !important; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 999px; background: var(--mb-accent); }
+html body:not(#_) .control-tabs.tabs-flush > .tab-content > .tab-pane > .list-widget { padding: 0 18px; }
+@media (max-width: 991px) { html body:not(#_) .field-datepicker .row > [class*="col-md"] + [class*="col-md"] { margin-top: 8px; } }
