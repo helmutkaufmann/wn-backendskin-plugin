@@ -781,3 +781,10 @@ html body:not(#_) div[data-control="media-manager"] .media-list.list li.selected
 html body:not(#_) div[data-control="media-manager"] .media-list li.selected h4 { color: var(--mb-accent-text) !important; }
 /* dark mode: mid grey behind pictures, so dark and white logos both stay visible */
 html.dark body:not(#_) div[data-control="media-manager"] .media-list li .icon-container.image { background: #8b9aa4 !important; }
+
+/* ---------- Buttons with only an icon: centred and square ---------- */
+html body:not(#_) .btn:empty::before { margin: 0 !important; }
+html body:not(#_) .btn.btn-xs:empty { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 7px; vertical-align: middle; }
+/* menu entries with an icon: room for the icon */
+html body:not(#_) .dropdown-menu.dropdown-menu li > a:is([class^="wn-icon-"], [class*=" wn-icon-"], [class^="oc-icon-"], [class*=" oc-icon-"]) { padding-left: 34px; }
+html body:not(#_) .dropdown-menu.dropdown-menu li > a:is([class^="wn-icon-"], [class*=" wn-icon-"], [class^="oc-icon-"], [class*=" oc-icon-"])::before { left: 11px; margin: 0; color: var(--mb-muted); }
