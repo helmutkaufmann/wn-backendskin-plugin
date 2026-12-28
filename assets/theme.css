@@ -14,11 +14,11 @@
     --secondary: #2da7c7 !important; --secondary-dark: #24869f !important; --secondary-darker: #1b6477 !important; --secondary-darkest: #124350 !important;
     --secondary-light: #57b9d2 !important; --secondary-lighter: #abdce9 !important; --secondary-lightest: #eaf6f9 !important;
 
-    --mb-bg: #ffffff; --mb-surface: #f7fafb; --mb-raised: #ffffff; --mb-sunken: #edf2f6;
+    --mb-bg: #ffffff; --mb-surface: #f7fafb; --mb-raised: #ffffff; --mb-sunken: #edf2f6; --mb-tint: 10%;
     --mb-line: #e3e9ef; --mb-line-strong: #d2dbe3;
     --mb-text: #0e1a28; --mb-muted: #60788c; --mb-faint: #6f8296;
     --mb-accent: #24869f; --mb-accent-text: #1b6477; --mb-cap: #57b9d2;
-    --mb-button: #1b6477; --mb-button-top: #32748a; --mb-button-hover: #124350; --mb-button-text: #ffffff;
+    --mb-button: #1b6477; --mb-button-hover: #124350; --mb-button-text: #ffffff;
     --mb-success: #417631; --mb-warning: #7c5e1f; --mb-danger: #ab4a21;
     --mb-hdr-a: #17465e; --mb-hdr-b: #113547; --mb-hdr-dim: #9db6c2;
     --mb-hover: color-mix(in srgb, var(--mb-accent) 8%, var(--mb-bg));
@@ -28,11 +28,11 @@
     --mb-head: 'Mulish', var(--mb-font);
 }
 html.dark {
-    --mb-bg: #0f202e; --mb-surface: #142a3a; --mb-raised: #243a4e; --mb-sunken: #142636;
+    --mb-bg: #0f202e; --mb-surface: #142a3a; --mb-raised: #243a4e; --mb-sunken: #142636; --mb-tint: 15%;
     --mb-line: #294054; --mb-line-strong: #385267;
     --mb-text: #e6eef5; --mb-muted: #8fa6ba; --mb-faint: #8095a8;
     --mb-accent: #57b9d2; --mb-accent-text: #81cadd; --mb-cap: #81cadd;
-    --mb-button: #57b9d2; --mb-button-top: #68c0d7; --mb-button-hover: #81cadd; --mb-button-text: #0a1d27;
+    --mb-button: #57b9d2; --mb-button-hover: #81cadd; --mb-button-text: #0a1d27;
     --mb-success: #a7dc97; --mb-warning: #e2c485; --mb-danger: #e69e7f;
     --mb-hdr-a: #133a4e; --mb-hdr-b: #0c2531; --mb-hdr-dim: #93bccb;
 }
@@ -54,21 +54,26 @@ h1, h2, h3, h4, .modal-title { font-family: var(--mb-head); letter-spacing: -.01
 
 /* ---------- Buttons ---------- */
 .btn { border-radius: 8px !important; font-weight: 500; text-shadow: none; box-shadow: none; }
-/* Compact: 34px high, a little lower than an input; 30px inside a form's own lists */
-html body:not(#_) .btn:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-xl):not(.btn-link):not(.btn-icon) { padding: 6px 14px; font-size: 13px; line-height: 20px; }
+/* Style after Flowbite's buttons (outline style for success/warning/danger), in its smallest size.
+   Compact: 34px high, a little lower than an input; 30px inside a form's own lists */
+html body:not(#_) .btn:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-xl):not(.btn-link):not(.btn-icon) { padding: 6px 12px; font-size: 13px; line-height: 20px; }
 html body:not(#_) .relation-behavior .control-toolbar .btn:not(.btn-link):not(.btn-icon) { padding: 4px 11px !important; font-size: 12.5px !important; }
 /* the bar above the page and file lists: its buttons fill the bar */
 html body:not(#_) #layout-side-panel .control-toolbar .btn:not(.btn-link):not(.btn-icon) { padding: 10px 18px !important; }
-.btn-primary { background: linear-gradient(180deg, var(--mb-button-top), var(--mb-button) 60%) !important; border: 1px solid transparent !important; color: var(--mb-button-text) !important; box-shadow: var(--mb-shadow); }
+.btn-primary { background: var(--mb-button) !important; border: 1px solid transparent !important; color: var(--mb-button-text) !important; box-shadow: 0 1px 2px rgba(5,15,20,.05); }
 .btn-primary:hover, .btn-primary:focus { background: var(--mb-button-hover) !important; }
-.btn-default, .btn-secondary { background: var(--mb-raised) !important; border: 1px solid var(--mb-line-strong) !important; color: var(--mb-text) !important; }
+.btn-default, .btn-secondary { background: var(--mb-raised) !important; border: 1px solid var(--mb-line-strong) !important; color: var(--mb-text) !important; box-shadow: 0 1px 2px rgba(5,15,20,.05); }
 .btn-default:hover, .btn-secondary:hover { background: var(--mb-sunken) !important; }
 .btn-success, .btn-warning, .btn-danger { background: transparent !important; border: 1px solid color-mix(in srgb, currentColor 45%, transparent) !important; }
 .btn-success { color: var(--mb-success) !important; }
 .btn-warning { color: var(--mb-warning) !important; }
 .btn-danger { color: var(--mb-danger) !important; }
-.btn-success:hover, .btn-warning:hover, .btn-danger:hover { background: color-mix(in srgb, currentColor 11%, transparent) !important; }
-.modal .btn-danger, .sweet-alert .btn-danger { background: #ab4a21 !important; border-color: transparent !important; color: #fff !important; }
+.btn-success:not([disabled]):hover { background: var(--mb-success) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
+.btn-warning:not([disabled]):hover { background: var(--mb-warning) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
+.btn-danger:not([disabled]):hover { background: var(--mb-danger) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
+html body:not(#_) .btn:focus-visible { outline: none; position: relative; z-index: 2; box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent) !important; }
+html body:not(#_) :is(.btn-danger, .btn-icon.danger):focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-danger) 28%, transparent) !important; }
+.modal .btn-danger.btn-danger, .sweet-alert .btn-danger.btn-danger { background: #ab4a21 !important; border-color: transparent !important; color: #fff !important; }
 .btn-group > .btn:not(:first-child):not(:last-child) { border-radius: 0 !important; }
 .btn-group > .btn:first-child:not(:last-child) { border-radius: 8px 0 0 8px !important; }
 .btn-group > .btn:last-child:not(:first-child) { border-radius: 0 8px 8px 0 !important; }
@@ -78,10 +83,10 @@ html body:not(#_) #layout-side-panel .control-toolbar .btn:not(.btn-link):not(.b
 .form-group .help-block { font-size: 12px; color: var(--mb-muted); }
 .form-control, .custom-select, .select2-container .select2-selection {
     border: 1px solid var(--mb-line-strong) !important; border-radius: 8px !important;
-    background-color: var(--mb-bg) !important; color: var(--mb-text) !important; box-shadow: none !important; font-size: 13.5px;
+    background-color: var(--mb-bg) !important; color: var(--mb-text) !important; box-shadow: 0 1px 2px rgba(5,15,20,.05) !important; font-size: 14px;
 }
 .form-control:focus, .select2-container--focus .select2-selection, .select2-container--open .select2-selection {
-    border-color: var(--mb-accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-accent) 22%, transparent) !important; outline: none;
+    border-color: var(--mb-accent) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 22%, transparent) !important; outline: none;
 }
 .input-group .form-control:not(:last-child) { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
 .input-group .form-control:not(:first-child) { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
@@ -91,31 +96,51 @@ input[type=checkbox], input[type=radio] { accent-color: var(--mb-accent); }
 
 .custom-checkbox label::before, .custom-radio label::before { background-color: var(--mb-bg) !important; border: 1px solid var(--mb-line-strong) !important; box-shadow: none !important; }
 .custom-checkbox input:checked + label::before, .custom-checkbox input:indeterminate + label::before { background-color: var(--mb-accent) !important; border-color: var(--mb-accent) !important; }
-.custom-radio input[type=radio]:checked + label::before, .custom-checkbox input[type=radio]:checked + label::before { background-color: var(--mb-bg) !important; border: 5px solid var(--mb-accent) !important; }
+/* Checkboxes: Flowbite's default checkbox (16px, 4px corners, drawn tick). The input stays
+   hidden: Winter toggles it from the wrapper on Space, a focusable input would toggle twice. */
+html body:not(#_) .custom-checkbox input[type=checkbox] + label::before { width: 16px; height: 16px; margin-top: 2px; border-radius: 4px; background-color: var(--mb-bg) !important; }
+html body:not(#_) .custom-checkbox.nolabel input + label::before, html body:not(#_) .custom-radio.nolabel input + label::before { margin-top: 1px; }
+html body:not(#_) .custom-checkbox input[type=checkbox]:is(:checked, :indeterminate) + label::before { content: ""; border: 1px solid var(--mb-accent) !important; background: var(--mb-accent) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M5 11.917 9.724 16.5 19 7.5'/%3e%3c/svg%3e") center / 14px 14px no-repeat !important; }
+html body:not(#_) .custom-checkbox input[type=checkbox]:indeterminate + label::before { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M6 12h12'/%3e%3c/svg%3e") !important; }
+html body:not(#_) .custom-checkbox input[type=checkbox]:disabled + label { opacity: .5; cursor: not-allowed; }
+html body:not(#_) .custom-checkbox input[type=checkbox]:disabled:not(:checked):not(:indeterminate) + label::before { background-color: var(--mb-surface) !important; border: 1px solid var(--mb-line-strong) !important; }
+html body:not(#_) .custom-checkbox:focus { outline: none; }
+html body:not(#_) .custom-checkbox:focus-visible input + label::before { border-color: var(--mb-accent) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent) !important; }
+/* Radios: Flowbite's "default radio" (16px, thick ring when selected). Winter's own dot is
+   removed; the invisible input stays focusable so the keyboard and focus ring work. */
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio] { visibility: visible; opacity: 0; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio] + label::before { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background-color: var(--mb-bg) !important; transition: border-color .12s ease, box-shadow .12s ease; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio]:checked + label::before { background-color: #fff !important; border: 5px solid var(--mb-accent) !important; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio][data-radio-color=green]:checked + label::before { border-color: var(--mb-success) !important; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio][data-radio-color=red]:checked + label::before { border-color: var(--mb-danger) !important; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio] + label::after { display: none !important; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio]:focus-visible + label::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent) !important; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio]:disabled + label { opacity: .5; cursor: not-allowed; }
+html body:not(#_) :is(.custom-radio, .custom-checkbox) input[type=radio]:disabled:not(:checked) + label::before { background-color: var(--mb-surface) !important; border: 1px solid var(--mb-line-strong) !important; }
 
-/* Switches: a small pill, grey when off, accent when on. The label beside it says
+/* Switches: the size of Flowbite's "base toggle" (36x20, knob 16), grey when off, accent when on. The label beside it says
    what it does, so the ON/OFF text is hidden; position and colour show the state. */
-html body:not(#_) .custom-switch { width: 40px; height: 22px; margin: 0; border-radius: 999px; }
+html body:not(#_) .custom-switch { width: 36px; height: 20px; margin: 0; border-radius: 999px; }
 html body:not(#_) .custom-switch > span {
-    width: 40px; height: 22px; border-radius: 999px; background-color: color-mix(in srgb, var(--mb-faint) 45%, var(--mb-bg)) !important;
+    width: 36px; height: 20px; border-radius: 999px; background-color: var(--mb-line-strong) !important;
     transition: background-color .18s ease, box-shadow .18s ease;
 }
 html body:not(#_) .custom-switch > span span { display: none !important; }
 html body:not(#_) .custom-switch .slide-button {
-    top: 2px; left: 2px; right: auto; width: 18px; height: 18px; border-radius: 50%; background-color: #fff !important;
-    box-shadow: 0 1px 3px rgba(5,15,20,.28); transition: transform .18s ease; pointer-events: none;
+    top: 2px; left: 2px; right: auto; width: 16px; height: 16px; border-radius: 50%; background-color: #fff !important;
+    box-shadow: none; transition: transform .15s ease; pointer-events: none;
 }
-html body:not(#_) .custom-switch input { width: 40px; height: 22px; margin: 0; cursor: pointer; }
+html body:not(#_) .custom-switch input { width: 36px; height: 20px; margin: 0; cursor: pointer; }
 html body:not(#_) .custom-switch input:checked ~ span { background-color: var(--mb-accent) !important; }
-html body:not(#_) .custom-switch input:checked ~ .slide-button { left: 2px; right: auto; transform: translateX(18px); }
+html body:not(#_) .custom-switch input:checked ~ .slide-button { left: 2px; right: auto; transform: translateX(16px); }
 html body:not(#_) .custom-switch:hover input:not([disabled]) ~ span { filter: brightness(.94); }
-html body:not(#_) .custom-switch input:focus-visible ~ span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-accent) 28%, transparent); }
+html body:not(#_) .custom-switch input:focus-visible ~ span:not(.slide-button) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent); }
 html body:not(#_) .custom-switch input[disabled] ~ span { opacity: .5; }
 /* Laid out like every other field: title, then the switch in an input-high row, then the help text */
 html body:not(#_) .switch-field > div { display: flex !important; flex-direction: column; align-items: flex-start; }
 html body:not(#_) .switch-field .field-switch { display: contents; }
 html body:not(#_) .switch-field .field-switch > label { order: 1; margin: 0 0 8px; font-size: 12px; font-weight: 650; color: var(--mb-text); }
-html body:not(#_) .switch-field .custom-switch { order: 2; margin: 8px 0; }
+html body:not(#_) .switch-field .custom-switch { order: 2; margin: 9px 0; }
 html body:not(#_) .switch-field .field-switch > .help-block { order: 3; margin: 2px 0 0; }
 /* Mercator.Blocks shifts some switches down to an input's height; no longer needed */
 html body:not(#_) .form-group.mg-beside-input { margin-top: 0; }
@@ -269,7 +294,6 @@ html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row 
 .control-list table.table.data tbody tr:hover td { background: var(--mb-hover) !important; }
 .control-list table.table.data tbody tr.active td { background: var(--mb-selected) !important; }
 .control-list table.table.data tbody tr.active td:first-child { box-shadow: inset 3px 0 0 var(--mb-accent); }
-.control-pagination .page-link, .pagination > li > a, .pagination > li > span { border-radius: 8px; }
 
 /* Page trees and file lists beside an editor */
 .control-treeview ol > li > div, .control-filelist ul li > a { border-color: var(--mb-line) !important; }
@@ -450,8 +474,203 @@ html body:not(#_) .btn-icon.danger[class*="icon-trash"] {
     border: 1px solid color-mix(in srgb, var(--mb-danger) 45%, transparent) !important; border-radius: 8px; background: transparent !important; color: var(--mb-danger) !important; opacity: 1;
 }
 html body:not(#_) .btn-icon.danger[class*="icon-trash"]::before { margin: 0; font-size: 14px !important; line-height: 1; color: inherit !important; opacity: 1; }
-html body:not(#_) .btn-icon.danger[class*="icon-trash"]:hover { background: color-mix(in srgb, var(--mb-danger) 11%, transparent) !important; }
-html body:not(#_) .btn-icon.danger[class*="icon-trash"]:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-danger) 25%, transparent); }
+html body:not(#_) .btn-icon.danger[class*="icon-trash"]:hover { background: var(--mb-danger) !important; border-color: transparent !important; color: var(--mb-bg) !important; }
+html body:not(#_) .btn-icon.danger[class*="icon-trash"]:focus-visible { outline: none; }
 
 /* phone: space between wrapped rows of form buttons */
 @media (max-width: 768px) { html body:not(#_) .form-buttons > .loading-indicator-container > .btn { margin-bottom: 8px; } }
+
+/* ---------- Accordion look (after Flowbite's "separate cards") ----------
+   Blocks: Winter's clickable strip becomes the header bar; the title on it stays the drag handle. */
+html body:not(#_) .field-blocks li.field-block-item { border-radius: 12px !important; background: var(--mb-bg) !important; box-shadow: 0 1px 2px rgba(5,15,20,.05); padding-top: 62px !important; min-height: 46px; margin-bottom: 10px !important; }
+html body:not(#_) .field-blocks li.field-block-item:is(.collapsed, .empty) { height: 46px; padding: 0 !important; }
+html body:not(#_) .field-blocks li.field-block-item > .repeater-item-collapsed-handle { height: 44px; border-bottom: 1px solid var(--mb-line); border-radius: 11px 11px 0 0; background: var(--mb-surface); transition: background-color .15s ease; }
+html body:not(#_) .field-blocks li.field-block-item:is(.collapsed, .empty) > .repeater-item-collapsed-handle { border-bottom-color: transparent; border-radius: 11px; background: transparent; }
+html body:not(#_) .field-blocks li.field-block-item > .repeater-item-collapsed-handle:hover { background: var(--mb-sunken); }
+html body:not(#_) .field-blocks li.field-block-item > .repeater-item-title.repeater-item-handle { top: 0 !important; left: 0 !important; display: flex !important; align-items: center; height: 44px !important; padding: 0 16px !important; border: 0 !important; background: transparent !important; color: var(--mb-text) !important; font-size: 13.5px; font-weight: 600; }
+html body:not(#_) .field-blocks li.field-block-item > .repeater-item-title > .icon { margin-right: 9px; color: var(--mb-muted); }
+html body:not(#_) .field-blocks li.field-block-item:is(.collapsed, .empty):not(:hover) > .repeater-item-title.repeater-item-handle { color: var(--mb-muted) !important; }
+html body:not(#_) .field-blocks li.field-block-item > .block-item-toolbar { top: 11px; right: 12px; opacity: 1; }
+html body:not(#_) .field-blocks li.field-block-item > .block-item-toolbar > .repeater-item-collapse-one { order: 9; margin-left: 6px; }
+/* one chevron for blocks and repeating entries: up when open, down when closed */
+html body:not(#_) .repeater-item-collapse-one > i::before { content: "" !important; display: block; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m5 15 7-7 7 7'/%3e%3c/svg%3e") center / contain no-repeat; mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m5 15 7-7 7 7'/%3e%3c/svg%3e") center / contain no-repeat; }
+html body:not(#_) .repeater-item-collapse-one { color: var(--mb-muted) !important; }
+html body:not(#_) .repeater-item-collapse-one:hover { color: var(--mb-text) !important; }
+html body:not(#_) .field-blocks li.field-block-item > .block-item-toolbar .block-item-action { color: var(--mb-muted) !important; }
+html body:not(#_) .field-blocks li.field-block-item > .block-item-toolbar .block-item-action:hover { color: var(--mb-text) !important; }
+html body:not(#_) .field-blocks li.field-block-item > .block-item-toolbar .block-item-action-remove:hover { color: var(--mb-danger) !important; }
+html body:not(#_) .field-repeater li.field-repeater-item:not(.field-block-item) { border-radius: 9px !important; }
+/* repeating entries: closed ones are rows like a closed accordion item */
+html body:not(#_) .field-repeater li.field-repeater-item:not(.field-block-item).collapsed { min-height: 42px; }
+html body:not(#_) .field-repeater li.field-repeater-item:not(.field-block-item).collapsed > .repeater-item-collapsed-title { color: var(--mb-text); font-weight: 600; }
+html body:not(#_) .field-repeater li.field-repeater-item:not(.field-block-item).collapsed:hover { background: var(--mb-sunken) !important; }
+/* room for the arrow and the cross, which otherwise sit on the first field's title */
+@media (max-width: 768px) { html body:not(#_) .field-repeater li.field-repeater-item:not(.field-block-item):not(.collapsed) { padding-top: 36px !important; } }
+
+/* file picker looks like an input */
+html body:not(#_) .field-mediafinder.style-file-single { border: 1px solid var(--mb-line-strong) !important; border-radius: 8px; background: var(--mb-bg) !important; overflow: hidden; }
+html body:not(#_) .field-mediafinder.style-file-single > .find-button { border-width: 0 0 0 1px !important; border-radius: 0 !important; box-shadow: none; }
+
+/* ---------- More components: shapes after Flowbite, colours after Winter's UI kit v5 ---------- */
+/* tables: horizontal lines only */
+html body:not(#_) .control-list table.table.data :is(th, td) { border-left: 0 !important; border-right: 0 !important; }
+html body:not(#_) .control-list table.table.data thead th { font-weight: 600; }
+
+/* pagination: one joined row of 34px buttons */
+html body:not(#_) .control-pagination:has(> .page-next) { display: flex; align-items: center; justify-content: flex-end; }
+html body:not(#_) .control-pagination > .page-iteration { margin-right: 12px; color: var(--mb-muted); }
+html body:not(#_) .control-pagination > :is(.page-first, .page-back, .page-next, .page-last) {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 34px; margin: 0 0 0 -1px; padding: 0 !important;
+    border: 1px solid var(--mb-line-strong); background: var(--mb-raised); color: var(--mb-text); text-decoration: none;
+}
+html body:not(#_) .control-pagination > :is(.page-first, .page-back, .page-next, .page-last)::before { width: auto; height: auto; font-size: 13px; line-height: 1; color: inherit !important; }
+html body:not(#_) .control-pagination > a:hover { background: var(--mb-sunken); }
+html body:not(#_) .control-pagination > span:is(.page-first, .page-back, .page-next, .page-last) { color: var(--mb-faint); }
+html body:not(#_) .control-pagination > span:is(.page-first, .page-back, .page-next, .page-last)::before { opacity: .5; }
+html body:not(#_) .control-pagination > .page-first { border-radius: 8px 0 0 8px; }
+html body:not(#_) .control-pagination > .page-last { border-radius: 0 8px 8px 0; }
+html body:not(#_) .control-pagination > .page-back:first-of-type:not(.page-first ~ *) { border-radius: 8px 0 0 8px; }
+html body:not(#_) .control-pagination > .page-next:last-child { border-radius: 0 8px 8px 0; }
+html body:not(#_) .control-pagination > input.form-control { height: 34px; margin: 0 0 0 -1px; border-radius: 0 !important; }
+html body:not(#_) .control-pagination > input.form-control:focus { position: relative; z-index: 2; }
+
+/* dropdown menus */
+html body:not(#_) :is(.dropdown-menu, .select2-dropdown) { border-radius: 12px !important; background: var(--mb-raised) !important; box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12) !important; }
+html body:not(#_) .dropdown-menu { padding: 6px !important; }
+html body:not(#_) .dropdown-menu > li > a, html body:not(#_) .dropdown-menu .dropdown-container > ul > li > a { padding: 8px 10px; border: 0 !important; border-radius: 8px !important; background: transparent; color: var(--mb-text); font-size: 13px; font-weight: 500; }
+html body:not(#_) .dropdown-menu > li > a:is(:hover, :focus), html body:not(#_) .dropdown-menu .dropdown-container > ul > li > a:is(:hover, :focus) { background: var(--mb-sunken) !important; color: var(--mb-text) !important; }
+html body:not(#_) .select2-dropdown { overflow: hidden; }
+html body:not(#_) .select2-dropdown .select2-results > .select2-results__options { padding: 6px; }
+html body:not(#_) .select2-dropdown .select2-results__option { border-radius: 8px; font-size: 13px; }
+html body:not(#_) .select2-dropdown .select2-results__option--highlighted[aria-selected] { background: var(--mb-sunken) !important; color: var(--mb-text) !important; }
+html body:not(#_) .select2-dropdown .select2-results__option[aria-selected=true] { background: var(--mb-selected) !important; color: var(--mb-accent-text) !important; }
+
+/* popovers, date picker */
+html body:not(#_) .control-popover > div { border-radius: 12px; }
+html body:not(#_) .pika-single { border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12); }
+html body:not(#_) .pika-single .pika-button { height: 32px; padding: 0; border-radius: 8px !important; font-size: 13px; font-weight: 500; text-align: center; }
+html body:not(#_) .pika-single :is(.pika-prev, .pika-next) { border-radius: 8px; }
+html body:not(#_) .pika-single th { font-size: 12px; font-weight: 500; }
+
+/* popups: ruled header and footer */
+html body:not(#_) .modal-content .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--mb-line) !important; background: transparent !important; }
+html body:not(#_) .modal-content .modal-title { font-family: var(--mb-head); font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--mb-text); }
+html body:not(#_) .modal-content .modal-footer { padding: 14px 20px; border-top: 1px solid var(--mb-line) !important; background: var(--mb-surface) !important; }
+html body:not(#_) .modal-content .modal-header > .close { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: -3px -6px 0 0; border-radius: 8px; color: var(--mb-muted) !important; opacity: 1; text-shadow: none; }
+html body:not(#_) .modal-content .modal-header > .close:hover { background: var(--mb-sunken); color: var(--mb-text) !important; }
+
+/* tooltips */
+html body:not(#_) .tooltip .tooltip-inner { padding: 6px 10px; border-radius: 8px; background: #1d2b3a; color: #fff; font-size: 12.5px; font-weight: 500; box-shadow: 0 1px 2px rgba(5,15,20,.05); }
+html body:not(#_) .tooltip.in { opacity: 1; }
+html body:not(#_) .tooltip.top .tooltip-arrow { border-top-color: #1d2b3a; }
+html body:not(#_) .tooltip.bottom .tooltip-arrow { border-bottom-color: #1d2b3a; }
+html body:not(#_) .tooltip.left .tooltip-arrow { border-left-color: #1d2b3a; }
+html body:not(#_) .tooltip.right .tooltip-arrow { border-right-color: #1d2b3a; }
+
+/* alerts */
+html body:not(#_) .callout { --c: var(--mb-accent-text); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--mb-bg)); border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--c) var(--mb-tint), var(--mb-bg)); }
+html body:not(#_) .callout.callout-success { --c: var(--mb-success); }
+html body:not(#_) .callout.callout-warning { --c: var(--mb-warning); }
+html body:not(#_) .callout.callout-danger { --c: var(--mb-danger); }
+html body:not(#_) .callout > :is(.header, .content) { background: transparent !important; color: var(--mb-text); }
+html body:not(#_) .callout > .header :is(h3, i) { color: var(--c) !important; }
+
+/* badges */
+html body:not(#_) .label { padding: 3px 7px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+
+/* progress bars */
+html body:not(#_) .progress { height: 8px; border-radius: 999px; background: var(--mb-sunken); box-shadow: none; }
+html body:not(#_) .progress > .progress-bar { border-radius: 999px; background-color: var(--mb-accent); box-shadow: none; }
+
+/* messages after saving: tinted like the notices */
+html body:not(#_) > p.flash-message { --c: var(--mb-success); padding: 13px 40px 13px 18px; border: 1px solid color-mix(in srgb, var(--c) 30%, var(--mb-bg)); border-radius: 10px; background: color-mix(in srgb, var(--c) var(--mb-tint), var(--mb-bg)) !important; color: var(--mb-text) !important; font-size: 13.5px; font-weight: 500; text-align: left; box-shadow: 0 10px 15px -3px rgba(5,15,20,.14), 0 4px 6px -4px rgba(5,15,20,.14); }
+html body:not(#_) > p.flash-message::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 11px; border-radius: 50%; background: var(--c); }
+html body:not(#_) > p.flash-message.error { --c: var(--mb-danger); }
+html body:not(#_) > p.flash-message.warning { --c: var(--mb-warning); }
+html body:not(#_) > p.flash-message.info { --c: var(--mb-accent-text); }
+html body:not(#_) > p.flash-message .close { color: var(--mb-muted) !important; opacity: 1; text-shadow: none; }
+
+/* badges in the theme's colours */
+html body:not(#_) .label { --c: var(--mb-muted); border: 0; border-radius: 999px; padding: 3px 10px; background: color-mix(in srgb, var(--c) var(--mb-tint), var(--mb-bg)); color: var(--c); }
+html body:not(#_) .label:is(.label-primary, .label-info) { --c: var(--mb-accent-text); }
+html body:not(#_) .label.label-success { --c: var(--mb-success); }
+html body:not(#_) .label.label-warning { --c: var(--mb-warning); }
+html body:not(#_) .label.label-danger { --c: var(--mb-danger); }
+
+/* menu counter: beside its label, never over it */
+html body:not(#_) #layout-sidenav-2 a > .counter { position: static; flex: none; min-width: 20px; margin-left: 8px; padding: 0 6px; transform: none; font-size: 12px; line-height: 20px; }
+
+/* ---------- Typography ---------- */
+/* plain headings had no size of their own; anything with its own rule keeps it */
+h1 { font-size: 24px; line-height: 1.3; font-weight: 700; }
+h2 { font-size: 20px; line-height: 1.35; font-weight: 700; }
+h3 { font-size: 17px; line-height: 1.4; font-weight: 700; }
+h4 { font-size: 15px; line-height: 1.45; font-weight: 700; }
+h5 { font-size: 14px; line-height: 1.45; font-weight: 600; }
+h6 { font-size: 13px; line-height: 1.45; font-weight: 600; }
+html body:not(#_) .section-field h4 { font-size: 16px; line-height: 1.45; font-weight: 700; }
+html body:not(#_) :is(.form-group > label, .form-group legend, .switch-field .field-switch > label) { font-size: 13px; font-weight: 500; }
+html body:not(#_) .form-group .help-block { line-height: 1.5; }
+html body:not(#_) :is(.form-group .help-block, .callout, .modal-body > p) a:not(.btn) { color: var(--mb-accent-text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+html body:not(#_) :is(.form-group .help-block, .callout, .modal-body > p) a:not(.btn):hover { text-decoration: none; }
+html body:not(#_) .control-tabs:is(.primary-tabs, .secondary-tabs) > div ul.nav-tabs > li.active > a { font-weight: 600; }
+html body:not(#_) .control-breadcrumb li, html body:not(#_) .control-breadcrumb li:last-child { font-weight: 500; }
+html body:not(#_) .control-list table.table.data thead th, html body:not(#_) .control-list table.table.data thead th a { font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+html body:not(#_) kbd { padding: 2px 6px; border: 1px solid var(--mb-line-strong); border-radius: 6px; background: var(--mb-sunken); color: var(--mb-text); font-size: 12px; font-weight: 600; box-shadow: none; }
+html body:not(#_) .help-block code, html body:not(#_) .callout code { padding: 1px 5px; border-radius: 5px; background: var(--mb-sunken); color: var(--mb-text); font-size: .92em; }
+html body:not(#_) blockquote:not(.fr-element *) { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--mb-line-strong); font-size: 15px; font-weight: 500; line-height: 1.5; }
+html body:not(#_) .modal-content .modal-header + .modal-body { padding-top: 18px; }
+html body:not(#_) .select2-container .select2-selection .select2-selection__rendered { color: var(--mb-text) !important; }
+html body:not(#_) .control-status-list .status-label.primary { padding: 2px 7px; border: 1px solid var(--mb-line-strong); border-radius: 6px; background: var(--mb-sunken) !important; color: var(--mb-text) !important; font-family: var(--mb-font); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* user menu */
+html body:not(#_) .tw-dropdown-menu { border: 1px solid var(--mb-line-strong); border-radius: 12px; overflow: hidden; background: var(--mb-raised); box-shadow: 0 10px 15px -3px rgba(5,15,20,.12), 0 4px 6px -4px rgba(5,15,20,.12); }
+html body:not(#_) .tw-dropdown-menu > div { border-color: var(--mb-line); }
+html body:not(#_) .tw-dropdown-menu a.group { margin: 0 6px; padding: 7px 10px; border-radius: 8px; color: var(--mb-text); font-size: 13px; font-weight: 500; }
+html body:not(#_) .tw-dropdown-menu a.group:hover { background: var(--mb-sunken); }
+html body:not(#_) .tw-dropdown-menu p { color: var(--mb-text) !important; }
+
+/* ---------- Forms: shapes after Flowbite, colours after Winter's UI kit v5 ---------- */
+html body:not(#_) .form-control::placeholder, html body:not(#_) .select2-selection__placeholder { color: var(--mb-muted) !important; opacity: 1; }
+html body:not(#_) .form-group .help-block { font-size: 13px; }
+html body:not(#_) .form-control:is([disabled], [readonly]) { cursor: not-allowed; }
+html body:not(#_) .form-control[readonly] { cursor: default; }
+html body:not(#_) .select2-container--disabled .select2-selection { background-color: var(--mb-sunken) !important; cursor: not-allowed; }
+html body:not(#_) .select2-container--disabled .select2-selection__rendered { color: var(--mb-muted) !important; }
+
+/* date and time: text on the left, icon on the right */
+html body:not(#_) .field-datepicker .form-control { text-align: left; }
+html body:not(#_) .field-datepicker .input-with-icon > .icon { color: var(--mb-muted); }
+
+/* states */
+html body:not(#_) .form-group:is(.has-error, .has-success, .has-warning) { --c: var(--mb-danger); }
+html body:not(#_) .form-group.has-success { --c: var(--mb-success); }
+html body:not(#_) .form-group.has-warning { --c: var(--mb-warning); }
+html body:not(#_) .form-group:is(.has-error, .has-success, .has-warning) > :is(label, .help-block) { color: var(--c) !important; }
+html body:not(#_) .form-group:is(.has-error, .has-success, .has-warning) :is(.form-control, .select2-selection) { border-color: var(--c) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 20%, transparent) !important; }
+html body:not(#_) .form-group:is(.has-error, .has-success, .has-warning) .form-control:focus { border-color: var(--c) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent) !important; }
+
+/* text or buttons attached to a field */
+html body:not(#_) .input-group-addon { border: 1px solid var(--mb-line-strong) !important; background: var(--mb-surface) !important; color: var(--mb-muted) !important; font-size: 14px; box-shadow: none !important; }
+html body:not(#_) .input-group > .input-group-addon:first-child { border-right: 0 !important; border-radius: 8px 0 0 8px !important; }
+html body:not(#_) .input-group > .input-group-addon:not(:first-child) { border-left: 0 !important; border-radius: 0 !important; }
+html body:not(#_) .input-group > .input-group-addon:last-child { border-radius: 0 8px 8px 0 !important; }
+html body:not(#_) a.input-group-addon:hover { background: var(--mb-sunken) !important; color: var(--mb-text) !important; }
+html body:not(#_) .input-group .form-control:focus { position: relative; z-index: 3; }
+
+/* slider: 8px track, round knob */
+html body:not(#_) input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; margin: 15px 0; padding: 0; border: 0; border-radius: 999px; outline: none; background: var(--mb-line-strong); cursor: pointer; }
+html body:not(#_) input[type=range]::-webkit-slider-runnable-track { height: 8px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; }
+html body:not(#_) input[type=range]::-moz-range-track { height: 8px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; }
+html body:not(#_) input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -5px; box-sizing: border-box; border: 2.5px solid var(--mb-accent); border-radius: 50%; background: var(--mb-raised); box-shadow: 0 1px 2px rgba(5,15,20,.12); }
+html body:not(#_) input[type=range]::-moz-range-thumb { width: 18px; height: 18px; box-sizing: border-box; border: 2.5px solid var(--mb-accent); border-radius: 50%; background: var(--mb-raised); box-shadow: 0 1px 2px rgba(5,15,20,.12); }
+html body:not(#_) input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent); }
+html body:not(#_) input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--mb-accent) 28%, transparent); }
+html body:not(#_) input[type=range]:disabled { opacity: .5; cursor: not-allowed; }
+
+/* boxes around larger widgets share the field's edge */
+html body:not(#_) .field-checkboxlist-inner { border: 1px solid var(--mb-line-strong) !important; border-radius: 8px; background: var(--mb-bg) !important; }
+html body:not(#_) :is(.field-richeditor, .field-codeeditor, .field-markdowneditor) { border-color: var(--mb-line-strong) !important; border-radius: 8px; }
+
+/* popups sit on the raised colour in dark mode, like menus */
+html.dark body:not(#_) .modal-content { background: var(--mb-raised) !important; }
+html.dark body:not(#_) .modal-content { --mb-line: var(--mb-line-strong); }
