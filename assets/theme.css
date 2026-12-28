@@ -764,3 +764,20 @@ html body:not(#_) div[data-control="media-manager"] .selector-group > li.active 
 html body:not(#_) .modal-content .control-list table.table.data tbody tr:hover td { background: var(--mb-hover) !important; color: var(--mb-text) !important; }
 html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr.selected td i { color: var(--mb-accent-text) !important; }
 html body:not(#_) div[data-control="media-manager"] [data-control="item-list"] .panel.padding-top:has(> .list-container > table.data) { padding-top: 0; }
+
+/* ---------- Media library: tiles and thumbnail list ---------- */
+html body:not(#_) div[data-control="media-manager"] .media-list.tiles li { overflow: visible; }
+html body:not(#_) div[data-control="media-manager"] .media-list.tiles li .icon-container { overflow: hidden; border: 1px solid var(--mb-line) !important; border-radius: 12px; background: var(--mb-surface) !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list.list li { border: 1px solid var(--mb-line) !important; border-radius: 10px; background: var(--mb-surface) !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list.list li .icon-container { border-color: var(--mb-line) !important; background: transparent !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list li h4 { color: var(--mb-text) !important; font-family: var(--mb-font); font-weight: 500; }
+html body:not(#_) div[data-control="media-manager"] .media-list li h4 a { color: var(--mb-accent-text) !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list li p.size { color: var(--mb-muted) !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list li:not([data-item-type="folder"]) .icon-container i { color: var(--mb-faint); }
+html body:not(#_) div[data-control="media-manager"] .media-list.tiles li:not(.selected):hover .icon-container,
+html body:not(#_) div[data-control="media-manager"] .media-list.list li:not(.selected):hover { background: var(--mb-hover) !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list.tiles li.selected .icon-container { border-color: var(--mb-accent) !important; background: var(--mb-selected) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--mb-accent) 35%, transparent); }
+html body:not(#_) div[data-control="media-manager"] .media-list.list li.selected { border-color: var(--mb-accent) !important; background: var(--mb-selected) !important; }
+html body:not(#_) div[data-control="media-manager"] .media-list li.selected h4 { color: var(--mb-accent-text) !important; }
+/* dark mode: mid grey behind pictures, so dark and white logos both stay visible */
+html.dark body:not(#_) div[data-control="media-manager"] .media-list li .icon-container.image { background: #8b9aa4 !important; }
