@@ -165,7 +165,7 @@ html body:not(#_) .control-balloon-selector ul li.active {
 
 /* ---------- Breadcrumb: plain text with chevrons ---------- */
 html body:not(#_) .control-breadcrumb { background: var(--mb-surface) !important; border: 0; border-bottom: 1px solid var(--mb-line); }
-html body:not(#_) .control-breadcrumb ul { padding: 0 14px; }
+html body:not(#_) .control-breadcrumb ul { padding: 0 16px; }
 html body:not(#_) .control-breadcrumb li { background: transparent !important; padding: 11px 4px !important; font-size: 13px; color: var(--mb-muted) !important; }
 html body:not(#_) .control-breadcrumb li a { color: var(--mb-muted) !important; }
 html body:not(#_) .control-breadcrumb li a:hover { color: var(--mb-text) !important; }
@@ -832,6 +832,7 @@ html.dark body:not(#_) :is(.control-list, div[data-control="media-manager"]) tab
 html body:not(#_) .control-list table.table.data > tbody > tr > td { color: var(--mb-muted); }
 /* hovered and selected rows: a light wash; the base skin paints hovered rows solid */
 html body:not(#_) .control-list table.table.data > tbody > tr:not(.no-data):hover > td { background: var(--mb-row-hover) !important; }
+html body:not(#_) .control-list table.table.data > tbody > tr.no-data:hover > td { background: transparent !important; cursor: default; }
 html body:not(#_) .control-list table.table.data > tbody > tr:is(.active, .selected) > td { background: var(--mb-row-selected) !important; }
 html body:not(#_) .control-list table.table.data > tbody > tr:hover > td:not(.list-cell-index-1):not(:first-child) { color: var(--mb-muted) !important; }
 html body:not(#_) .control-list table.table.data > tbody > tr:hover > td:is(.list-cell-index-1, :first-child:not(.list-checkbox)) { color: var(--mb-text) !important; }
