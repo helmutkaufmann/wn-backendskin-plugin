@@ -49,6 +49,9 @@ included automatically.
 
 ## Credits and licences
 
-- Based on Winter.TailwindUI, MIT, see [LICENSE](LICENSE).
+Copyright (c) 2026 Helmut Kaufmann (software@mercator.li). MIT, see [LICENSE](LICENSE).
+
+- Based on [Winter.TailwindUI](https://github.com/wintercms/wn-tailwindui-plugin), copyright (c) 2022
+  [Winter CMS](https://wintercms.com), MIT.
 - [Public Sans](https://github.com/uswds/public-sans) and [Mulish](https://github.com/googlefonts/mulish),
   SIL Open Font License 1.1, see [`assets/fonts`](assets/fonts). The fonts are served by your own site.

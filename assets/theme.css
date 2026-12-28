@@ -1,4 +1,6 @@
 /* Mercator backend theme, after the Winter UI kit v5.
+   Copyright (c) 2026 Helmut Kaufmann (software@mercator.li). MIT, see LICENSE.
+   Based on Winter.TailwindUI, copyright (c) 2022 Winter CMS.
    Layered over the base skin's compiled CSS; no build step.
    Values are taken from the kit; tokens first, then one section per component.
    "body:not(#_)" only raises priority: the base skin and the Branding settings
