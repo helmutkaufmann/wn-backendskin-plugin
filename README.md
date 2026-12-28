@@ -20,6 +20,18 @@ php artisan winter:up
 php artisan cache:clear
 ```
 
+The skin needs the PHP library `mexitek/phpcolors`. Winter.TailwindUI brings it along, so nothing is missing while
+that plugin is only disabled. Before **removing** Winter.TailwindUI, or on a site that never had it, make the library
+a requirement of the project, otherwise the backend stops working:
+
+```bash
+composer require mexitek/phpcolors:^1.0
+```
+
+Never enable both skins at once. The permissions for dark mode and menu position have their own names in this skin
+(`mercator.backendskin.manage_own_appearance.*`), so grant them again to administrators or roles that had the ones
+of Winter.TailwindUI. Superusers are not affected.
+
 To switch back:
 
 ```bash
@@ -29,6 +41,11 @@ php artisan cache:clear
 ```
 
 Settings can be overridden in `config/mercator/backendskin/config.php`.
+
+## Versions
+
+Copied from Winter.TailwindUI 1.2.1; own versions start at 1.3.0. Fixes made to Winter.TailwindUI since then are not
+included automatically.
 
 ## Credits and licences
 
