@@ -104,11 +104,14 @@ html body:not(#_) .custom-switch input:checked ~ .slide-button { left: 2px; righ
 html body:not(#_) .custom-switch:hover input:not([disabled]) ~ span { filter: brightness(.94); }
 html body:not(#_) .custom-switch input:focus-visible ~ span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-accent) 28%, transparent); }
 html body:not(#_) .custom-switch input[disabled] ~ span { opacity: .5; }
-html body:not(#_) .switch-field .field-switch { padding-left: 52px; }
-html body:not(#_) .switch-field .field-switch > label { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 22px; }
-html body:not(#_) .switch-field .field-switch > .help-block { margin: 2px 0 0; }
-/* Mercator.Blocks puts switches beside an input box: centre the smaller switch on it */
-html body:not(#_) .form-group.mg-beside-input { margin-top: 36px; }
+/* Laid out like every other field: title, then the switch in an input-high row, then the help text */
+html body:not(#_) .switch-field > div { display: flex !important; flex-direction: column; align-items: flex-start; }
+html body:not(#_) .switch-field .field-switch { display: contents; }
+html body:not(#_) .switch-field .field-switch > label { order: 1; margin: 0 0 8px; font-size: 12px; font-weight: 650; color: var(--mb-text); }
+html body:not(#_) .switch-field .custom-switch { order: 2; margin: 8px 0; }
+html body:not(#_) .switch-field .field-switch > .help-block { order: 3; margin: 2px 0 0; }
+/* Mercator.Blocks shifts some switches down to an input's height; no longer needed */
+html body:not(#_) .form-group.mg-beside-input { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .custom-switch > span, .custom-switch .slide-button { transition: none !important; } }
 
 /* Option pills */
@@ -302,7 +305,7 @@ html body:not(#_) .control-filter > .filter-scope.button-group button { border: 
 html body:not(#_) .control-filter > .filter-scope.button-group button.btn-primary { background: var(--mb-raised) !important; color: var(--mb-text) !important; box-shadow: var(--mb-shadow); }
 
 /* ---------- List totals (columns with "summable: true") ---------- */
-html body:not(#_) table.table.data tr.table-totals td { background: var(--mb-surface) !important; font-variant-numeric: tabular-nums; }
+html body:not(#_) table.table.data tr.table-totals td { padding: 0 !important; background: var(--mb-surface) !important; font-variant-numeric: tabular-nums; }
 html body:not(#_) table.table.data tr.table-totals span { padding: 7px 14px; text-align: inherit; color: var(--mb-text); font-size: 13px; font-weight: 700; }
 html body:not(#_) table.table.data tfoot tr.table-totals td { border-top: 2px solid var(--mb-line-strong) !important; }
 
@@ -357,3 +360,57 @@ html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr td
 html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--mb-muted) 6%, var(--mb-bg)) !important; }
 html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr:hover td { background: var(--mb-hover) !important; }
 html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr.selected td { background: var(--mb-selected) !important; color: var(--mb-text) !important; }
+
+/* ---------- Top bar, dark mode ---------- */
+html.dark body:not(#_) #layout-sidenav-1 { background: var(--mb-hdr-b) !important; border-bottom: 1px solid var(--mb-line); }
+
+/* ---------- Upload boxes and media preview ---------- */
+html body:not(#_) .field-fileupload .upload-button { border-width: 1px; border-color: var(--mb-line-strong); border-radius: 8px; }
+html body:not(#_) .field-fileupload.style-image-single .upload-button, html body:not(#_) .field-fileupload.style-image-multi .upload-button { background-color: var(--mb-surface) !important; background-clip: border-box; }
+html body:not(#_) .field-fileupload .upload-button:hover, html body:not(#_) .field-fileupload .upload-button:focus { border-color: var(--mb-accent) !important; }
+/* soft checkerboard: still shows transparency in the selected picture */
+html body:not(#_) div[data-control="media-manager"] .sidebar-image-placeholder {
+    background: repeating-conic-gradient(var(--mb-sunken) 0 25%, var(--mb-surface) 0 50%) 0 0 / 24px 24px !important;
+}
+html body:not(#_) div[data-control="media-manager"] .sidebar-image-placeholder p { color: var(--mb-muted); background: transparent !important; }
+
+/* ---------- Date picker ---------- */
+html body:not(#_) .pika-single { border: 1px solid var(--mb-line-strong) !important; border-radius: 10px; background: var(--mb-raised) !important; color: var(--mb-text); font-family: var(--mb-font); }
+html body:not(#_) .pika-single .pika-label { background: transparent !important; color: var(--mb-text) !important; font-weight: 600; }
+html body:not(#_) .pika-single abbr { color: var(--mb-muted); text-decoration: none; cursor: default; }
+html body:not(#_) .pika-single .pika-button { color: var(--mb-text) !important; }
+html body:not(#_) .pika-single .pika-button:hover { background: var(--mb-hover) !important; color: var(--mb-text) !important; }
+html body:not(#_) .pika-single .is-today .pika-button { background: transparent !important; color: var(--mb-accent-text) !important; box-shadow: inset 0 0 0 1px var(--mb-accent); }
+html body:not(#_) .pika-single .is-selected .pika-button { background: var(--mb-accent) !important; color: var(--mb-button-text) !important; box-shadow: none; }
+html body:not(#_) .pika-single .is-disabled .pika-button { color: var(--mb-faint) !important; opacity: .5; }
+
+/* ---------- Filter dropdowns and Inspector ---------- */
+html body:not(#_) .control-popover > div { border: 1px solid var(--mb-line-strong); border-radius: 10px; }
+html body:not(#_) .control-filter-popover .filter-items, html body:not(#_) .control-filter-popover .filter-items li a { background: transparent !important; color: var(--mb-text); }
+html body:not(#_) .control-filter-popover .filter-items li a:hover { background: var(--mb-hover) !important; color: var(--mb-text) !important; }
+html body:not(#_) .control-filter-popover .filter-active-items { background: var(--mb-selected) !important; }
+html body:not(#_) .control-filter-popover .filter-active-items a { color: var(--mb-accent-text) !important; }
+
+/* ---------- File and page lists: keep the checkboxes clear of the scrollbar ---------- */
+html body:not(#_) .control-filelist .custom-checkbox, html body:not(#_) .control-treeview .custom-checkbox { margin-right: 14px; }
+
+/* ---------- Colour picker ---------- */
+html body:not(#_) .pcr-app { border: 1px solid var(--mb-line-strong); border-radius: 10px; overflow: hidden; background: var(--mb-raised) !important; }
+
+/* ---------- Disabled fields ---------- */
+html body:not(#_) .form-control[disabled], html body:not(#_) .form-control[readonly], html body:not(#_) fieldset[disabled] .form-control { background-color: var(--mb-sunken) !important; color: var(--mb-muted) !important; opacity: 1; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+    html body:not(#_) #layout-sidenav-1 { background: var(--mb-hdr-b) !important; }
+    html body:not(#_) #layout-mobile-menu { background: var(--mb-hdr-b) !important; }
+    html body:not(#_) #layout-mobile-menu .bg-gray-900 { background: rgba(255,255,255,.1) !important; }
+    html body:not(#_) [data-control="mobile-menu-toggle"].is-open .mobile-menu-icon-close { display: block !important; visibility: visible !important; }
+
+    /* Page and theme editor: the list fills the screen until something is open, then
+       the editor does; closing the last tab brings the list back */
+    html body:not(#_) #layout-side-panel:has(+ #layout-body .master-tabs) { width: 100% !important; }
+    html body:not(#_) #layout-side-panel + #layout-body:has(.master-tabs) { display: none !important; }
+    html body:not(#_) #layout-side-panel:has(+ #layout-body .master-tabs > div > div > .nav-tabs > li, + #layout-body .master-tabs .tab-content > .tab-pane) { display: none !important; }
+    html body:not(#_) #layout-side-panel + #layout-body:has(.master-tabs .tab-content > .tab-pane) { display: table-cell !important; }
+}
