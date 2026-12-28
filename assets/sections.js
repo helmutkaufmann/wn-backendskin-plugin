@@ -42,10 +42,18 @@
         })
     }
 
+    // Winter escapes labels: '&nbsp;', used to keep a field in line with its neighbour, would show as text
+    function emptyLabels(root) {
+        root.querySelectorAll('.form-group > label').forEach(function (label) {
+            if (label.textContent.trim() === '&nbsp;') label.textContent = '\u00a0'
+        })
+    }
+
     function prepare() {
         group(document)
         columns(document)
         colours(document)
+        emptyLabels(document)
     }
 
     // deferred: the page is parsed, the fields are not started yet

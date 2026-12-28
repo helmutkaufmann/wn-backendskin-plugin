@@ -346,6 +346,11 @@ body > p.flash-message.info { background: #1b6477; }
 .field-repeater .field-repeater-item, li.field-repeater-item.field-block-item { border: 1px solid var(--mb-line-strong) !important; border-radius: 9px; background: var(--mb-surface) !important; margin-bottom: 8px; }
 .field-repeater .field-repeater-add-item > a { border: 1.5px dashed var(--mb-line-strong); border-radius: 9px; color: var(--mb-muted); }
 .field-repeater .field-repeater-add-item > a:hover { border-color: var(--mb-accent); color: var(--mb-accent-text); }
+/* one frame, not two; the plus belongs into the button; in line with the label as long as there are no items */
+html body:not(#_) .field-repeater:not(.field-blocks) .field-repeater-add-item { margin-left: 14px; border: 0; }
+html body:not(#_) .field-repeater:not(.field-blocks) .field-repeater-add-item::before { display: none; }
+html body:not(#_) .field-repeater:not(.field-blocks) .field-repeater-add-item:first-child { margin-left: 0; }
+html body:not(#_) .field-repeater:not(.field-blocks) .field-repeater-add-item > a > span::before { content: "+"; margin-right: 7px; font-size: 15px; font-weight: 500; line-height: 1; }
 .field-block-item .repeater-item-title.repeater-item-handle { background: transparent !important; border-color: var(--mb-line) !important; color: var(--mb-muted) !important; }
 html.dark .form-group.widget-field.secondary-tab { background: var(--mb-bg) !important; }
 
@@ -951,3 +956,6 @@ html body:not(#_) .field-repeater-form.mb-columns > .form-group.span-right:not([
     html body:not(#_) .field-colorpicker:focus-within .colorpicker-container { anchor-name: --mb-color; }
     html body:not(#_) .field-colorpicker:focus-within .pcr-app.visible { inset: auto !important; margin: 6px 0; position-anchor: --mb-color; position-area: bottom span-right; position-try-fallbacks: bottom span-left, top span-right, top span-left; }
 }
+
+/* numbers start on the left like every other field */
+html body:not(#_) .form-group.number-field > .form-control { text-align: left; }
