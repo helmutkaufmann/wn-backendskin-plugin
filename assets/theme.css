@@ -86,12 +86,30 @@ input[type=checkbox], input[type=radio] { accent-color: var(--mb-accent); }
 .custom-checkbox input:checked + label::before, .custom-checkbox input:indeterminate + label::before { background-color: var(--mb-accent) !important; border-color: var(--mb-accent) !important; }
 .custom-radio input[type=radio]:checked + label::before, .custom-checkbox input[type=radio]:checked + label::before { background-color: var(--mb-bg) !important; border: 5px solid var(--mb-accent) !important; }
 
-/* Switches: grey when off, accent when on */
-.custom-switch > span { background-color: var(--mb-line-strong) !important; }
-.custom-switch > span span:last-child { color: var(--mb-muted) !important; }
-.custom-switch input:checked ~ span { background-color: var(--mb-accent) !important; }
-.custom-switch input:checked ~ span span:first-of-type { color: #fff !important; }
-.custom-switch .slide-button, label.custom-switch > .slide-button { background-color: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+/* Switches: a small pill, grey when off, accent when on. The label beside it says
+   what it does, so the ON/OFF text is hidden; position and colour show the state. */
+html body:not(#_) .custom-switch { width: 40px; height: 22px; margin: 0; border-radius: 999px; }
+html body:not(#_) .custom-switch > span {
+    width: 40px; height: 22px; border-radius: 999px; background-color: color-mix(in srgb, var(--mb-faint) 45%, var(--mb-bg)) !important;
+    transition: background-color .18s ease, box-shadow .18s ease;
+}
+html body:not(#_) .custom-switch > span span { display: none !important; }
+html body:not(#_) .custom-switch .slide-button {
+    top: 2px; left: 2px; right: auto; width: 18px; height: 18px; border-radius: 50%; background-color: #fff !important;
+    box-shadow: 0 1px 3px rgba(5,15,20,.28); transition: transform .18s ease; pointer-events: none;
+}
+html body:not(#_) .custom-switch input { width: 40px; height: 22px; margin: 0; cursor: pointer; }
+html body:not(#_) .custom-switch input:checked ~ span { background-color: var(--mb-accent) !important; }
+html body:not(#_) .custom-switch input:checked ~ .slide-button { left: 2px; right: auto; transform: translateX(18px); }
+html body:not(#_) .custom-switch:hover input:not([disabled]) ~ span { filter: brightness(.94); }
+html body:not(#_) .custom-switch input:focus-visible ~ span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-accent) 28%, transparent); }
+html body:not(#_) .custom-switch input[disabled] ~ span { opacity: .5; }
+html body:not(#_) .switch-field .field-switch { padding-left: 52px; }
+html body:not(#_) .switch-field .field-switch > label { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 22px; }
+html body:not(#_) .switch-field .field-switch > .help-block { margin: 2px 0 0; }
+/* Mercator.Blocks puts switches beside an input box: centre the smaller switch on it */
+html body:not(#_) .form-group.mg-beside-input { margin-top: 36px; }
+@media (prefers-reduced-motion: reduce) { .custom-switch > span, .custom-switch .slide-button { transition: none !important; } }
 
 /* Option pills */
 html body:not(#_) .control-balloon-selector ul li {
@@ -241,7 +259,6 @@ html body:not(#_) .fancy-layout :not(.nested-form) > .form-widget > .layout-row 
 .control-list table.table.data tbody tr:hover td { background: var(--mb-hover) !important; }
 .control-list table.table.data tbody tr.active td { background: var(--mb-selected) !important; }
 .control-list table.table.data tbody tr.active td:first-child { box-shadow: inset 3px 0 0 var(--mb-accent); }
-.control-filter { background: var(--mb-bg) !important; border-bottom: 1px solid var(--mb-line); color: var(--mb-muted); }
 .control-pagination .page-link, .pagination > li > a, .pagination > li > span { border-radius: 8px; }
 
 /* Page trees and file lists beside an editor */
@@ -265,4 +282,78 @@ body > p.flash-message.info { background: #1b6477; }
 .field-block-item .repeater-item-title.repeater-item-handle { background: transparent !important; border-color: var(--mb-line) !important; color: var(--mb-muted) !important; }
 html.dark .form-group.widget-field.secondary-tab { background: var(--mb-bg) !important; }
 
-.report-widget, .control-scoreboard .scoreboard-item { border-radius: 12px; }
+/* ---------- List filters as chips ---------- */
+html body:not(#_) .control-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 18px 12px !important; background: var(--mb-bg) !important; border: 0; color: var(--mb-muted); }
+html body:not(#_) .control-filter > .filter-scope:not(.checkbox):not(.text):not(.dropdown):not(.button-group):not(.switch-field):not(.custom-switch),
+html body:not(#_) .control-filter > .filter-has-popover {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--mb-line-strong); border-radius: 99px;
+    background: var(--mb-surface); color: var(--mb-text); font-size: 12.5px; line-height: 1.5;
+}
+html body:not(#_) .control-filter .filter-label { margin: 0; color: var(--mb-muted) !important; font-weight: 600; }
+html body:not(#_) .control-filter .filter-setting { margin: 0; padding: 0 !important; background: transparent !important; color: var(--mb-text) !important; }
+html body:not(#_) .control-filter > a.active .filter-setting { color: var(--mb-accent-text) !important; }
+html body:not(#_) .control-filter > .filter-scope::after, html body:not(#_) .control-filter > .filter-has-popover::after { font-size: 11px; color: var(--mb-faint); }
+html body:not(#_) .control-filter > a:hover { border-color: color-mix(in srgb, var(--mb-accent) 45%, var(--mb-line-strong)); }
+html body:not(#_) .control-filter > a.active { border-color: color-mix(in srgb, var(--mb-accent) 45%, var(--mb-line)) !important; background: var(--mb-selected) !important; color: var(--mb-accent-text) !important; }
+html body:not(#_) .control-filter > .filter-scope.checkbox { padding: 5px 4px 5px 24px; }
+html body:not(#_) .control-filter > .filter-scope.checkbox label { color: var(--mb-muted); }
+html body:not(#_) .control-filter > .filter-scope.button-group { margin: 0; border: 1px solid var(--mb-line); border-radius: 9px; background: var(--mb-sunken); padding: 2px; gap: 2px; }
+html body:not(#_) .control-filter > .filter-scope.button-group button { border: 0 !important; border-radius: 7px !important; background: transparent !important; color: var(--mb-muted) !important; box-shadow: none; }
+html body:not(#_) .control-filter > .filter-scope.button-group button.btn-primary { background: var(--mb-raised) !important; color: var(--mb-text) !important; box-shadow: var(--mb-shadow); }
+
+/* ---------- List totals (columns with "summable: true") ---------- */
+html body:not(#_) table.table.data tr.table-totals td { background: var(--mb-surface) !important; font-variant-numeric: tabular-nums; }
+html body:not(#_) table.table.data tr.table-totals span { padding: 7px 14px; text-align: inherit; color: var(--mb-text); font-size: 13px; font-weight: 700; }
+html body:not(#_) table.table.data tfoot tr.table-totals td { border-top: 2px solid var(--mb-line-strong) !important; }
+
+/* ---------- Previous / next record ---------- */
+html body:not(#_) .control-breadcrumb .form-record-nav .form-record-nav-position { color: var(--mb-muted) !important; font-variant-numeric: tabular-nums; }
+html body:not(#_) .control-breadcrumb .form-record-nav .form-record-nav-group { background: var(--mb-raised) !important; border: 1px solid var(--mb-line-strong) !important; border-radius: 8px; }
+html body:not(#_) .control-breadcrumb .form-record-nav .form-record-nav-btn { color: var(--mb-muted) !important; }
+html body:not(#_) .control-breadcrumb .form-record-nav .form-record-nav-btn + .form-record-nav-btn { border-left: 1px solid var(--mb-line-strong) !important; }
+html body:not(#_) .control-breadcrumb .form-record-nav .form-record-nav-btn:not(.is-disabled):hover { background: var(--mb-sunken) !important; color: var(--mb-text) !important; }
+html body:not(#_) .control-breadcrumb .form-record-nav .form-record-nav-btn.is-disabled { opacity: .4; }
+
+/* ---------- Dashboard cards ---------- */
+html body:not(#_) .report-widget { border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-raised) !important; box-shadow: var(--mb-shadow); }
+html body:not(#_) .report-widget h3 { font-family: var(--mb-font); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--mb-muted); }
+html body:not(#_) .control-scoreboard .scoreboard-item { border-radius: 12px; }
+
+/* ---------- Main menu ---------- */
+html body:not(#_) #layout-sidenav-2 { background: linear-gradient(180deg, var(--mb-hdr-a), var(--mb-hdr-b) 45%) !important; border-color: var(--mb-hdr-b) !important; }
+html body:not(#_) #layout-sidenav-2 nav { background: transparent !important; }
+html body:not(#_) .sidemenu-item > div:first-child { border-radius: 8px; }
+html body:not(#_) .sidemenu-item > div:first-child:hover { background: rgba(255,255,255,.08) !important; }
+html body:not(#_) .sidemenu-item > div.bg-primary { background: rgba(255,255,255,.13) !important; }
+html body:not(#_) .sidemenu-item > div.bg-primary::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 99px; background: #57b9d2; }
+html body:not(#_) .sidemenu li.active a { background: rgba(255,255,255,.1) !important; border-radius: 8px; }
+
+/* ---------- Settings menu: light panel, open entry raised ---------- */
+html body:not(#_) .sidenav-tree { background: var(--mb-surface) !important; box-shadow: inset -1px 0 var(--mb-line); /* no border: three 300px columns fill the overview exactly */ }
+html body:not(#_) .sidenav-tree .control-toolbar input.form-control { border: 0 !important; border-bottom: 1px solid var(--mb-line) !important; border-radius: 0 !important; background-color: var(--mb-bg) !important; }
+html body:not(#_) .sidenav-tree .back-link { color: var(--mb-accent-text) !important; background: var(--mb-surface) !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > div.group h3 { background: transparent !important; color: var(--mb-muted) !important; font-family: var(--mb-font); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; }
+html body:not(#_) .sidenav-tree ul.top-level > li > div.group h3::before { color: var(--mb-faint) !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > div.group::before, html body:not(#_) .sidenav-tree ul.top-level > li > div.group::after { display: none !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li { border: 0 !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li a { margin: 0 8px 2px; padding: 10px 14px 10px 46px !important; border: 0 !important; border-radius: 8px; color: var(--mb-muted) !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li a i { left: 14px; top: 11px; font-size: 18px; color: var(--mb-muted) !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li a span.header { margin-bottom: 2px; font-size: 13.5px; font-weight: 600; color: var(--mb-text) !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li a span.description { font-size: 12px; color: var(--mb-muted) !important; opacity: 1; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li a:hover { background: color-mix(in srgb, var(--mb-text) 6%, transparent) !important; }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li.active a { position: relative; background: var(--mb-raised) !important; box-shadow: var(--mb-shadow); }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li.active a::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 99px; background: var(--mb-accent); }
+html body:not(#_) .sidenav-tree ul.top-level > li > ul li.active a span.header, html body:not(#_) .sidenav-tree ul.top-level > li > ul li.active a i { color: var(--mb-accent-text) !important; }
+
+/* ---------- Theme editor and media library ---------- */
+html body:not(#_) div.control-componentlist { background: var(--mb-hdr-b) !important; }
+html body:not(#_) div.control-componentlist.has-components { padding: 0 18px 12px; }
+html body:not(#_) div.control-componentlist div.components div.layout-cell { border-radius: 8px; }
+html body:not(#_) div.control-componentlist div.components div.layout-cell:hover { background: var(--mb-accent); }
+.control-filelist ul li { background: var(--mb-bg); }
+html body:not(#_) .control-filelist ul li.active > a { background: var(--mb-selected) !important; }
+html body:not(#_) div[data-control="media-manager"] table.table tr[data-item-type="folder"] i.icon-folder, html body:not(#_) div[data-control="media-manager"] .media-list li[data-item-type="folder"] i { color: var(--mb-cap) !important; }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr td { background: var(--mb-bg) !important; border-color: var(--mb-line) !important; }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--mb-muted) 6%, var(--mb-bg)) !important; }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr:hover td { background: var(--mb-hover) !important; }
+html body:not(#_) div[data-control="media-manager"] table.table.data tbody tr.selected td { background: var(--mb-selected) !important; color: var(--mb-text) !important; }
