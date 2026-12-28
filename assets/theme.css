@@ -909,3 +909,11 @@ html body:not(#_) .form-group:is(.switch-field, .checkbox-field)[class*="col-"] 
 html body:not(#_) input[type="file"].form-control { padding: 4px; }
 html body:not(#_) input[type="file"].form-control::file-selector-button { height: 100%; margin: 0 10px 0 0; padding: 0 12px; border: 1px solid var(--mb-default-line); border-radius: 6px; background: var(--mb-default); color: var(--mb-default-text); font: 500 12px var(--mb-font); cursor: pointer; }
 html body:not(#_) input[type="file"].form-control::file-selector-button:hover { background: var(--mb-default-hover); }
+
+/* the same card when the list page has a breadcrumb: it stays above the card */
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb):has(> .layout-row > .layout-cell > .list-widget) > .layout-row { display: block; height: auto; margin: 20px; border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-raised); box-shadow: var(--mb-shadow); }
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell:has(> .list-widget) { display: block; }
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell:has(> .list-widget) > .toolbar-widget { padding: 12px 14px 0 !important; }
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell:has(> .list-widget) > .control-filter { padding: 4px 14px 12px !important; background: transparent !important; }
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell > .list-widget .control-list:has(> table.data) { border: 0; border-radius: 0 0 11px 11px; box-shadow: none; }
+html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell > .list-widget .control-list > table.data > thead > tr:first-child > th { border-top: 1px solid var(--mb-line) !important; }
