@@ -419,3 +419,14 @@ html body:not(#_) .form-control[disabled], html body:not(#_) .form-control[reado
     html body:not(#_) #layout-side-panel:has(+ #layout-body .master-tabs > div > div > .nav-tabs > li, + #layout-body .master-tabs .tab-content > .tab-pane) { display: none !important; }
     html body:not(#_) #layout-side-panel + #layout-body:has(.master-tabs .tab-content > .tab-pane) { display: table-cell !important; }
 }
+
+/* ---------- Trash icon: the outlined one everywhere; delete button of a form ---------- */
+/* solid and outlined trash are one glyph in two weights */
+html body:not(#_) .icon-trash::before, html body:not(#_) .icon-trash-alt::before, html body:not(#_) .icon-trash-can::before, html body:not(#_) .wn-icon-trash::before, html body:not(#_) .wn-icon-trash-alt::before, html body:not(#_) .wn-icon-trash-can::before, html body:not(#_) .oc-icon-trash::before, html body:not(#_) .oc-icon-trash-alt::before, html body:not(#_) .oc-icon-trash-can::before { font-weight: 400 !important; }
+html body:not(#_) .btn-icon.danger[class*="icon-trash"] {
+    display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 34px; padding: 0 !important;
+    border: 1px solid color-mix(in srgb, var(--mb-danger) 45%, transparent) !important; border-radius: 8px; background: transparent !important; color: var(--mb-danger) !important; opacity: 1;
+}
+html body:not(#_) .btn-icon.danger[class*="icon-trash"]::before { margin: 0; font-size: 14px !important; line-height: 1; color: inherit !important; opacity: 1; }
+html body:not(#_) .btn-icon.danger[class*="icon-trash"]:hover { background: color-mix(in srgb, var(--mb-danger) 11%, transparent) !important; }
+html body:not(#_) .btn-icon.danger[class*="icon-trash"]:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-danger) 25%, transparent); }
