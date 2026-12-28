@@ -901,3 +901,11 @@ html.dark body:not(#_) li.field-repeater-item.field-block-item { background: var
 /* ---------- Form with a side column (My account, administrators) ---------- */
 html body:not(#_) form.layout > .layout.responsive-sidebar > .layout-cell:last-child:not(:first-child) { background: var(--mb-surface) !important; border-left: 1px solid var(--mb-line); }
 html body:not(#_) form.layout > .layout.responsive-sidebar .padded-container.layout > .layout > .form-buttons { margin: 0 -20px; padding: 13px 20px !important; border-top: 1px solid var(--mb-line); background: var(--mb-surface); }
+
+/* switches and checkboxes in columns line up with the fields around them */
+html body:not(#_) .form-group:is(.switch-field, .checkbox-field)[class*="col-"] { padding-left: 0; }
+
+/* plain file fields: the browser's button looks like ours */
+html body:not(#_) input[type="file"].form-control { padding: 4px; }
+html body:not(#_) input[type="file"].form-control::file-selector-button { height: 100%; margin: 0 10px 0 0; padding: 0 12px; border: 1px solid var(--mb-default-line); border-radius: 6px; background: var(--mb-default); color: var(--mb-default-text); font: 500 12px var(--mb-font); cursor: pointer; }
+html body:not(#_) input[type="file"].form-control::file-selector-button:hover { background: var(--mb-default-hover); }
