@@ -379,6 +379,11 @@ html.dark body:not(#_) #layout-sidenav-1 { background: var(--mb-hdr-b) !importan
 html body:not(#_) .field-fileupload .upload-button { border-width: 1px; border-color: var(--mb-line-strong); border-radius: 8px; }
 html body:not(#_) .field-fileupload.style-image-single .upload-button, html body:not(#_) .field-fileupload.style-image-multi .upload-button { background-color: var(--mb-surface) !important; background-clip: border-box; }
 html body:not(#_) .field-fileupload .upload-button:hover, html body:not(#_) .field-fileupload .upload-button:focus { border-color: var(--mb-accent) !important; }
+/* image previews in forms: at most 140x90, never cropped or stretched */
+html body:not(#_) .field-mediafinder.style-image-single .find-object .icon-container img,
+html body:not(#_) .field-fileupload:is(.style-image-single, .style-image-multi) .upload-object .icon-container img { width: auto !important; height: auto !important; max-width: min(140px, 100%) !important; max-height: 90px !important; border-radius: 6px; }
+html body:not(#_) .field-fileupload.style-image-single .upload-button { max-width: 140px; max-height: 90px; }
+html body:not(#_) .field-mediafinder.style-image-single .find-object .icon-container { width: fit-content; max-width: 100%; border-radius: 7px; }
 /* soft checkerboard: still shows transparency in the selected picture */
 html body:not(#_) div[data-control="media-manager"] .sidebar-image-placeholder {
     background: repeating-conic-gradient(var(--mb-sunken) 0 25%, var(--mb-surface) 0 50%) 0 0 / 24px 24px !important;
