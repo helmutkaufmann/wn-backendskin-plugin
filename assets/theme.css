@@ -883,14 +883,14 @@ html body:not(#_) #layout-body form.layout:has(> .layout-row > .form-widget):not
 html.dark body:not(#_) .control-list:has(> table.data), html.dark body:not(#_) .control-list table.table.data > tbody > tr:nth-child(odd):not(:hover):not(.active):not(.selected) > td { background: var(--mb-raised) !important; }
 
 /* ---------- List page: buttons, filters and table in one card ---------- */
-html body:not(#_) #layout-body:has(> .layout-relative > .layout > .layout-row > .layout-cell > .list-widget.list-flush) { padding: 20px !important; }
-html body:not(#_) #layout-body > .layout-relative > .layout:has(> .layout-row > .layout-cell > .list-widget.list-flush) { border-collapse: separate; height: auto; border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-raised); box-shadow: var(--mb-shadow); }
-html body:not(#_) #layout-body .layout-cell:has(> .list-widget.list-flush) > .toolbar-widget { padding: 12px 14px 0 !important; }
-html body:not(#_) #layout-body .layout-cell:has(> .list-widget.list-flush) > .control-filter { padding: 4px 14px 12px !important; background: transparent !important; }
-html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush { padding: 0; }
-html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .control-list:has(> table.data) { border: 0; border-radius: 0 0 11px 11px; box-shadow: none; }
-html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .control-list > table.data > thead > tr:first-child > th { border-top: 1px solid var(--mb-line) !important; }
-html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .list-scrollable-container::before, html body:not(#_) #layout-body .layout-cell > .list-widget.list-flush .list-scrollable-container::after { border-radius: 0; }
+html body:not(#_) #layout-body:has(> .layout-relative > .layout > .layout-row > .layout-cell > .list-widget):not(:has(> .layout-relative > .layout > .control-breadcrumb)) { padding: 20px !important; }
+html body:not(#_) #layout-body > .layout-relative > .layout:not(:has(> .control-breadcrumb)):has(> .layout-row > .layout-cell > .list-widget) { border-collapse: separate; height: auto; border: 1px solid var(--mb-line); border-radius: 12px; background: var(--mb-raised); box-shadow: var(--mb-shadow); }
+html body:not(#_) #layout-body .layout-cell:has(> .list-widget) > .toolbar-widget { padding: 12px 14px 0 !important; }
+html body:not(#_) #layout-body .layout-cell:has(> .list-widget) > .control-filter { padding: 4px 14px 12px !important; background: transparent !important; }
+html body:not(#_) #layout-body .layout-cell > .list-widget { padding: 0; }
+html body:not(#_) #layout-body .layout-cell > .list-widget .control-list:has(> table.data) { border: 0; border-radius: 0 0 11px 11px; box-shadow: none; }
+html body:not(#_) #layout-body .layout-cell > .list-widget .control-list > table.data > thead > tr:first-child > th { border-top: 1px solid var(--mb-line) !important; }
+html body:not(#_) #layout-body .layout-cell > .list-widget .list-scrollable-container::before, html body:not(#_) #layout-body .layout-cell > .list-widget .list-scrollable-container::after { border-radius: 0; }
 
 /* sortable columns: an up/down arrow until sorted */
 html body:not(#_) .control-list table.table.data thead th.sortable:not(.active) > :is(a, span)::after { content: "\f0dc"; font-weight: 900; }
