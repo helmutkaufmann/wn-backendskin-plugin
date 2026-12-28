@@ -1,6 +1,6 @@
-/* Mercator backend theme: form sections as panels.
+/* Mercator backend theme: small fixes to Winter's form markup.
    Copyright (c) 2026 Helmut Kaufmann (software@mercator.li). MIT, see LICENSE.
-   Winter renders a "section" field and the fields after it as plain siblings. This puts each
+   Sections as panels: Winter renders a "section" field and the fields after it as plain siblings. This puts each
    section with its fields into one box, which theme.css draws as a titled panel.
    The box is a .form-group itself: Winter hides tabs that have no .form-group as direct child. */
 (function () {
@@ -26,8 +26,30 @@
         })
     }
 
+    // marks blocks and repeater items with fields in columns, see .mb-columns in theme.css
+    function columns(root) {
+        root.querySelectorAll('.field-repeater-form:not(.mb-columns) > .span-storm').forEach(function (field) {
+            field.parentElement.classList.add('mb-columns')
+        })
+    }
+
+    // Winter fills the colour squares only once each picker has started, seconds later on pages with many
+    function colours(root) {
+        root.querySelectorAll('.field-colorpicker [data-color-preview]').forEach(function (preview) {
+            if (preview.style.background) return
+            var value = preview.parentElement.querySelector('[data-color-value]')
+            if (value) preview.style.background = (value.value || value.textContent).trim()
+        })
+    }
+
+    function prepare() {
+        group(document)
+        columns(document)
+        colours(document)
+    }
+
     // deferred: the page is parsed, the fields are not started yet
-    group(document)
-    // popups, lazy tabs and refreshed forms
-    if (window.jQuery) window.jQuery(document).on('render', function () { group(document) })
+    prepare()
+    // popups, lazy tabs, refreshed forms; pages opened in a tab
+    if (window.jQuery) window.jQuery(document).on('render initTab.oc.tab', prepare)
 })()

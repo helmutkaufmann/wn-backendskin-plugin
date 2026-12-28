@@ -240,12 +240,14 @@ html body:not(#_) .control-tabs.secondary-tabs > div ul.nav-tabs > li.active > a
 }
 
 /* Open pages: a recessed rail with raised chips */
-html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container { background: var(--mb-sunken) !important; }
-html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs { background: transparent !important; }
+/* The space at both ends belongs to the "more tabs" arrows, so no tab covers them. Winter's script
+   measures the tabs from the list itself: it must be positioned and have no padding, or the arrows stay on. */
+html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container { padding: 0 24px !important; background: var(--mb-sunken) !important; }
+html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs { position: relative; margin: 0 !important; padding: 0 !important; background: transparent !important; }
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs::before { display: none !important; }
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs > li { margin: 0 4px 0 0 !important; padding: 5px 0 !important; }
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs > li > a {
-    display: block; position: relative; margin: 0 !important; padding: 8px 32px 8px 33px !important; border: 0 !important; border-radius: 8px;
+    display: block; position: relative; margin: 0 1px !important; padding: 8px 32px 8px 33px !important; border: 0 !important; border-radius: 8px;
     background: transparent !important; color: var(--mb-muted) !important; font-size: 13.5px; opacity: 1;
 }
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs > li > a:not([class*="icon-"]) { padding-left: 14px !important; }
@@ -256,6 +258,17 @@ html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs > li > .tab-close i { position: static !important; display: block; width: 18px; height: 18px; border-radius: 4px; text-align: center; font-size: 15px; line-height: 18px; color: var(--mb-faint) !important; }
 html body:not(#_) .control-tabs.master-tabs > div > div.tabs-container > ul.nav-tabs > li > .tab-close i:hover { background: color-mix(in srgb, var(--mb-text) 10%, transparent); color: var(--mb-text) !important; }
 html body:not(#_) .control-tabs.master-tabs::before, html body:not(#_) .control-tabs.master-tabs::after { color: var(--mb-muted) !important; }
+/* Winter always shows both arrows, only paler when there is nothing to scroll to */
+html body:not(#_) .control-tabs.master-tabs:not(.scroll-before)::before, html body:not(#_) .control-tabs.master-tabs:not(.scroll-after)::after { display: none !important; }
+
+/* keyboard focus on a tab: a soft ring inside the tab instead of a hard black frame */
+html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus { outline: none !important; }
+html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible { border-radius: 8px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mb-accent) 45%, transparent) !important; }
+html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible > span.title, html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible > span.title::before, html body:not(#_) .control-tabs ul.nav-tabs > li > a:focus-visible > span.title::after { box-shadow: none !important; }
+
+/* Editor tabs added by a plugin without Winter's "padded-pane": ordinary fields must not touch the edges.
+   Tabs with an editor or blocks stay as they are, those are meant to fill the page. */
+.fancy-layout:not(#_) .control-tabs:is(.primary-tabs, .secondary-tabs) > .tab-content > .tab-pane:not(.padded-pane):has(> .form-group:is(.dropdown-field, .text-field, .textarea-field, .checkbox-field, .switch-field, .number-field, .radio-field)):not(:has(> .layout-row, > .layout-relative, > .widget-field)) { padding: 20px 20px 0 !important; }
 
 /* ---------- Editor header: indigo surface ---------- */
 .fancy-layout .form-tabless-fields { background: linear-gradient(180deg, var(--mb-hdr-a), var(--mb-hdr-b)) !important; padding: 16px 18px 0 !important; border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
@@ -342,6 +355,8 @@ html body:not(#_) .control-filter > .filter-has-popover {
     display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--mb-line-strong); border-radius: 99px;
     background: var(--mb-surface); color: var(--mb-text); font-size: 12.5px; line-height: 1.5;
 }
+/* list inside a form: in line with the buttons above and the table below */
+html body:not(#_) .relation-behavior .control-filter { padding-left: 0 !important; padding-right: 0 !important; }
 html body:not(#_) .control-filter .filter-label { margin: 0; color: var(--mb-muted) !important; font-weight: 600; }
 html body:not(#_) .control-filter .filter-setting { margin: 0; padding: 0 !important; background: transparent !important; color: var(--mb-text) !important; }
 html body:not(#_) .control-filter > a.active .filter-setting { color: var(--mb-accent-text) !important; }
@@ -904,6 +919,7 @@ html body:not(#_) form.layout > .layout.responsive-sidebar .padded-container.lay
 
 /* switches and checkboxes in columns line up with the fields around them */
 html body:not(#_) .form-group:is(.switch-field, .checkbox-field)[class*="col-"] { padding-left: 0; }
+html body:not(#_) .field-repeater-form > .form-group.span-storm:is(.switch-field, .checkbox-field)[class*="col-"] { padding-left: 15px; }
 
 /* plain file fields: the browser's button looks like ours */
 html body:not(#_) input[type="file"].form-control { padding: 4px; }
@@ -917,3 +933,20 @@ html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-bread
 html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell:has(> .list-widget) > .control-filter { padding: 4px 14px 12px !important; background: transparent !important; }
 html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell > .list-widget .control-list:has(> table.data) { border: 0; border-radius: 0 0 11px 11px; box-shadow: none; }
 html body:not(#_) #layout-body > .layout-relative > .layout:has(> .control-breadcrumb) > .layout-row > .layout-cell > .list-widget .control-list > table.data > thead > tr:first-child > th { border-top: 1px solid var(--mb-line) !important; }
+
+/* Fields laid out in columns (span: storm) have a side margin of 15px, full-width fields and section headings have none.
+   Inside a block or repeater item that mixes both, pull the columns out so all left and right edges line up.
+   sections.js sets mb-columns: a :has() here made the browser re-check the blocks on each change. */
+html body:not(#_) .field-repeater-form.mb-columns { margin-left: -15px; margin-right: -15px; }
+html body:not(#_) .field-repeater-form.mb-columns > .form-group:not([class*="col-"]) { padding-left: 15px; padding-right: 15px; }
+html body:not(#_) .field-repeater-form.mb-columns > .form-group.span-left:not([class*="col-"]) { padding-right: 0; }
+html body:not(#_) .field-repeater-form.mb-columns > .form-group.span-right:not([class*="col-"]) { padding-left: 0; }
+
+/* Colour picker: Winter measures the room for it against one window height, so on a scrolled page it lands
+   in the middle of the window. Attach it to its field: below, or above when there is no room.
+   Only while in use: doing this for all closed pickers made pages with many of them very slow. */
+@supports (position-area: bottom span-right) and (anchor-scope: --mb-color) {
+    html body:not(#_) .field-colorpicker:focus-within { anchor-scope: --mb-color; }
+    html body:not(#_) .field-colorpicker:focus-within .colorpicker-container { anchor-name: --mb-color; }
+    html body:not(#_) .field-colorpicker:focus-within .pcr-app.visible { inset: auto !important; margin: 6px 0; position-anchor: --mb-color; position-area: bottom span-right; position-try-fallbacks: bottom span-left, top span-right, top span-left; }
+}
